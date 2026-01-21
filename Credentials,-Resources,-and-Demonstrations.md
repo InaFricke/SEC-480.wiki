@@ -1,4 +1,4 @@
-# Credentials
+# Credentials, Resources, and Demonstrations
 
 | User  | Passwd |
 | ------------- | ------------- |
