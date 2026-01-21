@@ -149,8 +149,11 @@ xbuntu
 <img width="662" height="433" alt="{97C8783F-4473-4E42-9C84-2A253CFA759D}" src="https://github.com/user-attachments/assets/7ee4a28c-f296-41d0-b8ac-8fbdc45a78c3" />
 
 
+vyos vyos (login)
 
+https://github.com/seraphimgerber/SEC-480-Advanced-Topics-in-Cyber-Security/wiki/Milestone-1-%E2%80%90-Bare-Metal-ESXI-Setup
 
+https://github.com/ConnorEast/Tech-Journal/wiki/%28480%29-Milestone-1
 
 
 
