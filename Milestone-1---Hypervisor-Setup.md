@@ -49,23 +49,42 @@ Password: RoxiRules32
 <img width="487" height="312" alt="{8909799A-818A-456B-AC40-DCE56263CC42}" src="https://github.com/user-attachments/assets/e093f462-0f02-4361-9ab7-db3a1ea21646" />
 
 
+### Configure the Management Network
 
-### 4. Configure the Management Network
-- You may or may not receive a DHCP assignment
-- **Use a static IP assignment** based on the host IP provided in the course IP spreadsheet
+<img width="815" height="593" alt="{DE016323-D85D-41D6-BC66-CCB31DE3A82E}" src="https://github.com/user-attachments/assets/4dbc21fa-4205-46f7-9d4f-7a20200db89e" />
 
-### 5. Access the ESXi Web Interface
+1. Press F2 > Enter Password > Network Adapters
+
+<img width="629" height="343" alt="{B92FE661-03B0-465F-A365-5D2C95303D36}" src="https://github.com/user-attachments/assets/5ea26a4a-a534-4dad-b95e-2d34514c5a5b" />
+
+
+
+2.  **Use a static IP assignment** based on the host IP provided in the course IP spreadsheet
+<img width="617" height="296" alt="{0DDBE5B1-8709-4ADC-955A-D9C5C2A7C634}" src="https://github.com/user-attachments/assets/17caf9d2-f492-4fab-aeed-fe3a13d770f4" />
+
+3. DNS 
+
+<img width="625" height="265" alt="{3C68BABD-010E-4CA8-A475-9F66F95C317D}" src="https://github.com/user-attachments/assets/9e27f337-f764-4012-9d35-95887c3d6c53" />
+
+4. Reset to save and apply changes
+
+### Access the ESXi Web Interface
+
 Navigate to the ESXi web interface using your configured management IP address.
 
-### 6. Remove the IPMI Interface Connection (Optional)
+<img width="1274" height="925" alt="{A647340C-C711-4E28-84B4-4337C8FC1AE9}" src="https://github.com/user-attachments/assets/57cf491c-979a-4456-8167-5e97cf83072e" />
+
+### SKIP FOR NOW Remove the IPMI Interface Connection (Optional)
 - This step is optional
 - There are currently enough interfaces on the course rack switches for everyone to leave the IPMI connection connected if desired
 
 ### 7. Configure Secondary Datastores
-- Check for any secondary datastores available
-- If a secondary datastore exists with files, VMs, or partitions:
-  - Delete the datastore entirely
-  - Recreate it fresh
+
+Check for any secondary datastores available
+
+Storage > new datastore > name: datastore2 > use full disk 
+
+<img width="1263" height="295" alt="{847FCBC5-1F70-4A1A-AE83-6AF825836457}" src="https://github.com/user-attachments/assets/f9ea35b5-ff8a-46ec-acc1-989cedd3b1c0" />
 
 ### 8. Create a Virtual 480-WAN
 - Reference the ISOs & Networking demo for guidance
