@@ -4,7 +4,7 @@
 [[Intro to Hypervisors]]
 
 # Week 2
-[[ Credentials ]]
+[[ Credentials, Resources, and Demonstrations ]]
 
 
 [[ Lab 1 ]]
