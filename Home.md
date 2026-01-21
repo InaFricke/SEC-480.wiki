@@ -7,4 +7,4 @@
 [[ Credentials, Resources, and Demonstrations ]]
 
 
-[[ Lab 1 ]]
+[[ Milestone 1 - Hypervisor Setup ]]
