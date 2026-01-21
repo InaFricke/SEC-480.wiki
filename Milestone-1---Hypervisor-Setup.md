@@ -86,15 +86,67 @@ Storage > new datastore > name: datastore2 > use full disk
 
 <img width="1263" height="295" alt="{847FCBC5-1F70-4A1A-AE83-6AF825836457}" src="https://github.com/user-attachments/assets/f9ea35b5-ff8a-46ec-acc1-989cedd3b1c0" />
 
-### 8. Create a Virtual 480-WAN
-- Reference the ISOs & Networking demo for guidance
+datastore2 > Datastore browser > create directory > name: ISO > X:\ISOs\SP26\SEC480
 
-### 9. Deploy Virtual Systems
+**<img width="461" height="392" alt="{74F06F41-58A3-4075-9441-9A650CB7C8C7}" src="https://github.com/user-attachments/assets/c6d30eb3-27c7-4d31-ace0-1b538c6ce25f" />**
+
+**cd X:\ISOs\SP26\SEC480**
+
+- vyos-rolling-latest.iso 
+- WINDOWS_SERVER_EVAL_x64FRE_en-us_1.iso 
+- xubuntu-25.04-desktop-amd64.iso 
+
+<img width="1034" height="516" alt="{27264F7D-9AAE-4732-AFF8-E846A7065472}" src="https://github.com/user-attachments/assets/b6bb196f-2c77-48f9-a16d-15a5e1d18836" />
+
+### 8. Create a Virtual 480-WAN
+
+Reference the ISOs & Networking demo for guidance
+
+1. ESXI Host Client > Networking > Virtual switches > Add standard virtual switch > Remove the part with an x keep defaults 
+
+<img width="801" height="370" alt="{CFF3C96E-EF86-45F2-B258-0476CFA9BDC2}" src="https://github.com/user-attachments/assets/8cb26c58-f5e7-42c4-bf3b-e731d1af50b8" />
+
+2. Add a port group > named 480 internal 
+
+<img width="499" height="308" alt="{FEC00D7F-B8BB-4428-8F88-ED2329B265FD}" src="https://github.com/user-attachments/assets/c55bf765-500b-4c57-abb2-8404c22c7119" />
+
+
+### Deploy Virtual Systems
+
 Deploy the following virtual machines:
+
 - **480-fw**: Your cyber.local gateway system
+<img width="673" height="449" alt="{1F10E2D9-9F4C-4DEC-954C-C1E5DA74A43A}" src="https://github.com/user-attachments/assets/7ee2cd24-1016-4df2-bb47-a90501dcba5f" />
+
+<img width="678" height="344" alt="{1C35F6BB-FF0F-4F6E-A4FC-F5EE9F9F36FC}" src="https://github.com/user-attachments/assets/15aa0df4-72ae-469a-a54f-aec964d49c6d" />
+
+<img width="688" height="391" alt="{4C26F943-B1FC-4A4C-BB2A-092B72E7FAC4}" src="https://github.com/user-attachments/assets/6211a1d8-2f0f-403c-9792-2ab6e1632928" />
+
+<img width="647" height="59" alt="{9825D519-4424-43D9-999B-9AF0A35E6DEC}" src="https://github.com/user-attachments/assets/daaa8526-bb94-4289-8a07-7d9376d81cbe" /> (Route to freeman)
+
+CDROM data store iso connect at power on
+
+<img width="700" height="353" alt="{2905D2BD-5053-4AC4-A3E1-7D324C83EE57}" src="https://github.com/user-attachments/assets/c834724e-ca21-4def-89d3-dfeeafda64a3" />
+
+
+
+Make new network addapter
+
 - **xubuntu-wan**: A 480-WAN based virtual machine
 
+Name 480-MGMT-Ina
 
+<img width="947" height="600" alt="{B75587BE-7758-4B81-95B3-549439B73F1F}" src="https://github.com/user-attachments/assets/65905d57-c8ec-4fe8-86af-36f5e88b5c61" />
+
+Select Datastore2 > 1 cpu > 20 GB > Network adapter (480 internal) > Disk provisioning (thin provisioned)
+
+<img width="657" height="256" alt="{F326F906-ACBC-430F-91F5-2A26677E98D4}" src="https://github.com/user-attachments/assets/adfc6271-4b32-4856-bd7e-803af748ca9d" />
+
+CD DVD vhange to datastore iso file data store 2 Isos
+xbuntu
+
+<img width="586" height="488" alt="{597D72D9-513D-4E0F-966D-8AFF462F7E93}" src="https://github.com/user-attachments/assets/21d4779b-7157-4038-a688-7403aedd59a1" />
+<img width="662" height="433" alt="{97C8783F-4473-4E42-9C84-2A253CFA759D}" src="https://github.com/user-attachments/assets/7ee4a28c-f296-41d0-b8ac-8fbdc45a78c3" />
 
 
 
