@@ -5,3 +5,4 @@
 
 # Week 2
 [[ Credentials ]]
+[[ Lab 1 ]]
