@@ -1,5 +1,7 @@
 # Milestone 1   Hypervisor Setup
 
+https://192.168.3.208/ui/#/host/vms/2
+
 # ESXi Installation and Configuration Guide
 
 ## Overview
