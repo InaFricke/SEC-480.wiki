@@ -44,10 +44,9 @@ Password: RoxiRules32
 
 9. Accept warnings and allow disk repartitioning F11
 
+10. Success, Remove USB, press enter
 
-
-
-
+<img width="487" height="312" alt="{8909799A-818A-456B-AC40-DCE56263CC42}" src="https://github.com/user-attachments/assets/e093f462-0f02-4361-9ab7-db3a1ea21646" />
 
 
 
@@ -75,6 +74,23 @@ Navigate to the ESXi web interface using your configured management IP address.
 Deploy the following virtual machines:
 - **480-fw**: Your cyber.local gateway system
 - **xubuntu-wan**: A 480-WAN based virtual machine
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 # Deliverables
