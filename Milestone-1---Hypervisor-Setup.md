@@ -2,6 +2,11 @@
 
 https://192.168.3.208/ui/#/host/vms/2
 
+# Topology
+
+<img width="692" height="540" alt="image" src="https://github.com/user-attachments/assets/bf5e94a0-1ab4-401e-83b4-8016b798d68b" />
+
+
 # ESXi Installation and Configuration Guide
 
 ## Overview
@@ -376,16 +381,15 @@ Create a video that demonstrates the test case shown in the proof video.
 - Show the named **xubuntu-wan** administrative user
 - Verify your IP address is **10.0.17.100**
 
+ip addr
+whoami
+groups inag
+hostname
+
+
 #### 3. Web Connectivity
 - Browse to or `curl` **champlain.edu**
 
 ### Wiki Content Walkthrough
 
 At the end of your video demonstration, capture a structured walkthrough of all the wiki content you generated in support of this milestone.
-
-
-
-
-https://github.com/seraphimgerber/SEC-480-Advanced-Topics-in-Cyber-Security/wiki/Milestone-1-%E2%80%90-Bare-Metal-ESXI-Setup
-
-https://github.com/ConnorEast/Tech-Journal/wiki/%28480%29-Milestone-1
