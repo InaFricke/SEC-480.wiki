@@ -292,7 +292,9 @@ Password: RoxiRules32
 
 <img width="294" height="292" alt="image" src="https://github.com/user-attachments/assets/5b3c4ebf-decf-43e3-890a-05b4b79983cc" />
 
-5. 
+5. It would not load so I repeated the whole process on a new VM with 2 CPU. Hopefully, this fixes my issue.
+
+6. Upload script to github
 
 
 
