@@ -350,6 +350,8 @@ Now DNS is not working.
 
 <img width="786" height="410" alt="image" src="https://github.com/user-attachments/assets/d115bb95-07ec-473c-995e-e5d72a4ea2a5" />
 
+RESET both, and it's working for some reason
+
 # Deliverables
 
 # Video Demonstration Requirements
@@ -361,9 +363,14 @@ Create a video that demonstrates the test case shown in the proof video.
 ### Required Demonstrations
 
 #### 1. Network Connectivity Test
+
 - From **xubuntu-wan**, run `tracepath` to `champlain.edu`
 - Must show **4 hops**
 - Print out the IP address (refer to switches shown in the video)
+
+<img width="486" height="69" alt="image" src="https://github.com/user-attachments/assets/f4fbef89-c791-49db-a294-f8658d2e9f3b" />
+
+`tracepath -bm 4 champlain.edu`
 
 #### 2. System Information
 - Show the named **xubuntu-wan** administrative user
