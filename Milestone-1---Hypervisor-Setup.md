@@ -138,7 +138,7 @@ CDROM data store iso connect at power on
 
 Add a new network adapter.
 
-#### xubuntu-wan*: A 480-WAN based virtual machine
+#### xubuntu-wan: A 480-WAN based virtual machine
 
 Name: 480-MGMT-Ina (xubuntu-wan) WONKY
 
