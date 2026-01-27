@@ -305,12 +305,42 @@ Password: RoxiRules480
 sudo -i
 wget https://raw.githubusercontent.com/gmcyber/RangeControl/refs/heads/main/src/scripts/base-vms/ubuntu-desktop.sh
 bash ubuntu-desktop.sh
-shutdown -h
+shutdown -h now
 ```
 
 7. Edit settings,remove CD-ROM connection to ISO, and switch to the host device
 
-. run `sudo netplan apply`
+<img width="616" height="80" alt="image" src="https://github.com/user-attachments/assets/17f4d866-cbb2-43b1-83ed-b564d78bc80f" />
+
+8. Take snapshot
+
+9. Rehost on WAN
+
+<img width="607" height="98" alt="image" src="https://github.com/user-attachments/assets/b513462e-75c6-432b-be13-132c14b2017c" />
+
+10. Create a named user
+
+```sh
+sudo adduser inag
+sudo usermod -aG sudo inag
+```
+name: inag
+passwd: RoxiBoxi
+
+<img width="553" height="46" alt="image" src="https://github.com/user-attachments/assets/08cb0d23-b4d8-4d6b-8413-2b38aeafbdd6" />
+
+11. I was getting a 192.168 ip from DHCP for some reason. I manually forced a 10.0. I am not sure this is right.
+
+```sh
+sudo nmcli connection modify netplan-ens160 ipv4.method manual ipv4.addresses 10.0.17.100/24 ipv4.gateway 10.0.17.2 ipv4.dns 10.0.17.2
+sudo nmcli connection down netplan-ens160
+sudo nmcli connection up netplan-ens160
+sudo ip addr del 192.168.3.60/24 dev ens160
+ip addr
+```
+<img width="595" height="362" alt="image" src="https://github.com/user-attachments/assets/5664eeba-f9aa-44d5-aab6-2e1403dfa941" />
+
+
 
 
 
