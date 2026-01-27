@@ -373,9 +373,6 @@ Create a video that demonstrates the test case shown in the proof video.
 
 - From **xubuntu-wan**, run `tracepath` to `champlain.edu`
 - Must show **4 hops**
-- Print out the IP address (refer to switches shown in the video)
-
-<img width="486" height="69" alt="image" src="https://github.com/user-attachments/assets/f4fbef89-c791-49db-a294-f8658d2e9f3b" />
 
 `tracepath -bm 4 champlain.edu`
 
@@ -388,10 +385,8 @@ whoami
 groups inag
 hostname
 
+<img width="781" height="579" alt="image" src="https://github.com/user-attachments/assets/cc26a6db-4259-4422-8369-7edee6bf121c" />
+
 
 #### 3. Web Connectivity
 - Browse to or `curl` **champlain.edu**
-
-### Wiki Content Walkthrough
-
-At the end of your video demonstration, capture a structured walkthrough of all the wiki content you generated in support of this milestone.
