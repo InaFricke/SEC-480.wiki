@@ -210,8 +210,9 @@ save
 exit
 
 poweroff
+```
 
-```sh
+
 
 5. Take a snapshot named baseline
 
