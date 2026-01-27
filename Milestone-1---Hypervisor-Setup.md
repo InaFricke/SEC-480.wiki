@@ -340,34 +340,15 @@ ip addr
 ```
 <img width="595" height="362" alt="image" src="https://github.com/user-attachments/assets/5664eeba-f9aa-44d5-aab6-2e1403dfa941" />
 
+Still did not work, created a whole new connection.
 
+<img width="608" height="555" alt="image" src="https://github.com/user-attachments/assets/e587fb89-1f3e-4ced-94ce-7e1ea683d846" />
 
+Now DNS is not working.
 
+<img width="664" height="291" alt="image" src="https://github.com/user-attachments/assets/ff73501d-4dc3-467d-b048-2c2345807e0c" />
 
-
-
-
-
-
-
-
-
-
-https://github.com/seraphimgerber/SEC-480-Advanced-Topics-in-Cyber-Security/wiki/Milestone-1-%E2%80%90-Bare-Metal-ESXI-Setup
-
-https://github.com/ConnorEast/Tech-Journal/wiki/%28480%29-Milestone-1
-
-
-
-
-
-
-
-
-
-
-
-
+<img width="786" height="410" alt="image" src="https://github.com/user-attachments/assets/d115bb95-07ec-473c-995e-e5d72a4ea2a5" />
 
 # Deliverables
 
@@ -394,3 +375,10 @@ Create a video that demonstrates the test case shown in the proof video.
 ### Wiki Content Walkthrough
 
 At the end of your video demonstration, capture a structured walkthrough of all the wiki content you generated in support of this milestone.
+
+
+
+
+https://github.com/seraphimgerber/SEC-480-Advanced-Topics-in-Cyber-Security/wiki/Milestone-1-%E2%80%90-Bare-Metal-ESXI-Setup
+
+https://github.com/ConnorEast/Tech-Journal/wiki/%28480%29-Milestone-1
