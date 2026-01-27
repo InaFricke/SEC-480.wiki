@@ -284,17 +284,40 @@ cyber dns: 192.168.4.4, 192.168.4.5
 
 4. Naming
 
-computername: inax
+computername: inaXU
 
-Username: Ina
+Username: ina
 
-Password: RoxiRules32
+Password: RoxiRules480
 
 <img width="294" height="292" alt="image" src="https://github.com/user-attachments/assets/5b3c4ebf-decf-43e3-890a-05b4b79983cc" />
 
-5. It would not load so I repeated the whole process on a new VM with 2 CPU. Hopefully, this fixes my issue.
+5. It would not load so I repeated the whole process on a new VM with 2 CPU. This fixed my issue.
 
-6. Upload script to github
+<img width="205" height="151" alt="image" src="https://github.com/user-attachments/assets/6fc02d95-49fe-4f19-8162-05951c57780b" />
+
+
+6. On xubuntu firefox, visit gmcyber/RangeControl'src/scripts/base-vms/ubuntu-desktop.sh'
+
+<img width="533" height="475" alt="image" src="https://github.com/user-attachments/assets/7c60182f-417b-46b4-b2ec-b8f60976d1df" />
+
+```sh
+sudo -i
+wget https://raw.githubusercontent.com/gmcyber/RangeControl/refs/heads/main/src/scripts/base-vms/ubuntu-desktop.sh
+bash ubuntu-desktop.sh
+shutdown -h
+```
+
+7. Edit settings,remove CD-ROM connection to ISO, and switch to the host device
+
+. run `sudo netplan apply`
+
+
+
+
+
+
+
 
 
 
@@ -341,15 +364,3 @@ Create a video that demonstrates the test case shown in the proof video.
 ### Wiki Content Walkthrough
 
 At the end of your video demonstration, capture a structured walkthrough of all the wiki content you generated in support of this milestone.
-
-## Tech Journal Expectations
-
-Expectations and advice for your tech journal can be found in this **document** and include:
-
-### Configuration Documentation
-- Detailed configuration and build steps
-- Links to any configuration files you need to generate
-
-### Chronological Diary
-- Daily log of events
-- Document accomplishments by day[Claude is AI and can make mistakes. Please double-check responses.](https://support.anthropic.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on)
