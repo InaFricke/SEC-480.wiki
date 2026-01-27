@@ -136,7 +136,7 @@ Make new network addapter
 
 - **xubuntu-wan**: A 480-WAN based virtual machine
 
-Name 480-MGMT-Ina
+Name: 480-MGMT-Ina (xubuntu-wan)
 
 <img width="947" height="600" alt="{B75587BE-7758-4B81-95B3-549439B73F1F}" src="https://github.com/user-attachments/assets/65905d57-c8ec-4fe8-86af-36f5e88b5c61" />
 
@@ -212,10 +212,92 @@ poweroff
 
 6. Add a new network adapter and change it to 480WAN
 
+7. 
+<img width="628" height="153" alt="image" src="https://github.com/user-attachments/assets/89c9fad5-b3eb-46f1-8fc2-df599f9261ab" />
+
+8.
+
 ```sh
 
+configure
+
+set interfaces ethernet eth0 address 192.168.3.18/24
+
+set interfaces ethernet eth1 address 10.0.17.2/24
+
+set protocols static route 0.0.0.0/0 next-hop 192.168.3.250
+
+set interfaces ethernet eth0 description ClassGW
+
+set interfaces ethernet eth1 description CyberLab(480-wan)
+
+set system name-server 192.168.4.4
+
+set system name-server 192.168.4.5
+
+set service dns forwarding listen-address 10.0.17.2
+
+set service dns forwarding allow-from 10.0.17.0/24
+
+set service dns forwarding system
+
+set nat source rule 10 source address 10.0.17.0/24
+
+set nat source rule 10 outbound-interface eth0
+
+set nat source rule 10 translation address masquerade
+
+set system host-name 480-fw
+
+commit save
 
 ```
+ 	
+fw-eth0:192.168.3.18
+
+room gateway:192.168.3.250
+
+fw-eth1: 10.0.17.2
+
+cyber dns: 192.168.4.4, 192.168.4.5
+
+
+9. reboot then, check interfaces and connectivity
+
+<img width="314" height="325" alt="image" src="https://github.com/user-attachments/assets/082bfcb4-1271-4bc8-a119-3f35479b25f3" />
+
+
+<img width="597" height="164" alt="image" src="https://github.com/user-attachments/assets/082afd54-ac46-40b0-8b22-551654514225" />
+
+
+### xubuntu-wan setup (480-MGMT-Ina)
+
+1. changed the name to xubuntu-wan
+
+2. set it on the vm network to start
+
+<img width="478" height="236" alt="image" src="https://github.com/user-attachments/assets/1c50806a-5fba-4841-bdc0-89b636834544" />
+
+3. Do a basic install, update if available (close installer and restart)
+
+<img width="83" height="96" alt="image" src="https://github.com/user-attachments/assets/58ab9863-f55d-4160-9b4d-872feed50b05" />
+
+4. Naming
+
+computername: inax
+
+Username: Ina
+
+Password: RoxiRules32
+
+<img width="294" height="292" alt="image" src="https://github.com/user-attachments/assets/5b3c4ebf-decf-43e3-890a-05b4b79983cc" />
+
+5. 
+
+
+
+
+
 https://github.com/seraphimgerber/SEC-480-Advanced-Topics-in-Cyber-Security/wiki/Milestone-1-%E2%80%90-Bare-Metal-ESXI-Setup
 
 https://github.com/ConnorEast/Tech-Journal/wiki/%28480%29-Milestone-1
