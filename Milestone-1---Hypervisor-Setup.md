@@ -122,7 +122,8 @@ Reference the ISOs & Networking demo for guidance
 
 Deploy the following virtual machines:
 
-- **480-fw**: Your cyber.local gateway system
+#### 480-fw Your cyber.local gateway system
+
 <img width="673" height="449" alt="{1F10E2D9-9F4C-4DEC-954C-C1E5DA74A43A}" src="https://github.com/user-attachments/assets/7ee2cd24-1016-4df2-bb47-a90501dcba5f" />
 
 <img width="678" height="344" alt="{1C35F6BB-FF0F-4F6E-A4FC-F5EE9F9F36FC}" src="https://github.com/user-attachments/assets/15aa0df4-72ae-469a-a54f-aec964d49c6d" />
@@ -135,21 +136,19 @@ CDROM data store iso connect at power on
 
 <img width="700" height="353" alt="{2905D2BD-5053-4AC4-A3E1-7D324C83EE57}" src="https://github.com/user-attachments/assets/c834724e-ca21-4def-89d3-dfeeafda64a3" />
 
+Add a new network adapter.
 
+#### xubuntu-wan*: A 480-WAN based virtual machine
 
-Make new network addapter
-
-- **xubuntu-wan**: A 480-WAN based virtual machine
-
-Name: 480-MGMT-Ina (xubuntu-wan)
+Name: 480-MGMT-Ina (xubuntu-wan) WONKY
 
 <img width="947" height="600" alt="{B75587BE-7758-4B81-95B3-549439B73F1F}" src="https://github.com/user-attachments/assets/65905d57-c8ec-4fe8-86af-36f5e88b5c61" />
 
-Select Datastore2 > 1 cpu > 20 GB > Network adapter (480 internal) > Disk provisioning (thin provisioned)
+Select Datastore2 > 1cpu > 20 GB > Network adapter (480 internal) > Disk provisioning (thin provisioned)
 
 <img width="657" height="256" alt="{F326F906-ACBC-430F-91F5-2A26677E98D4}" src="https://github.com/user-attachments/assets/adfc6271-4b32-4856-bd7e-803af748ca9d" />
 
-CD DVD vhange to datastore iso file data store 2 Isos
+CD DVD change to datastore iso file data store 2 Isos
 xbuntu
 
 <img width="586" height="488" alt="{597D72D9-513D-4E0F-966D-8AFF462F7E93}" src="https://github.com/user-attachments/assets/21d4779b-7157-4038-a688-7403aedd59a1" />
@@ -258,17 +257,19 @@ set system host-name 480-fw
 commit save
 
 ```
- 	
-fw-eth0:192.168.3.18
+ 
+#### Refrences
+	
+fw-eth0: 192.168.3.18
 
-room gateway:192.168.3.250
+room gateway: 192.168.3.250
 
 fw-eth1: 10.0.17.2
 
 cyber dns: 192.168.4.4, 192.168.4.5
 
 
-9. reboot then, check interfaces and connectivity
+9. Reboot then, check interfaces and connectivity
 
 <img width="314" height="325" alt="image" src="https://github.com/user-attachments/assets/082bfcb4-1271-4bc8-a119-3f35479b25f3" />
 
@@ -276,11 +277,11 @@ cyber dns: 192.168.4.4, 192.168.4.5
 <img width="597" height="164" alt="image" src="https://github.com/user-attachments/assets/082afd54-ac46-40b0-8b22-551654514225" />
 
 
-### xubuntu-wan setup (480-MGMT-Ina)
+### xubuntu-wan setup 
 
-1. changed the name to xubuntu-wan
+1. create new vm > set name to Xubuntu-WAN, 7.0 vm, Linux, Ubuntu Linux 64-bit > place in data store 2 > 2 CPU, 3 GB RAM, 30 GB hard disk, Thin provisioned, network adapter VM network, Datastore ISO of Xubuntu we copied over.
 
-2. set it on the vm network to start
+2. set it on the VM network to start
 
 <img width="478" height="236" alt="image" src="https://github.com/user-attachments/assets/1c50806a-5fba-4841-bdc0-89b636834544" />
 
