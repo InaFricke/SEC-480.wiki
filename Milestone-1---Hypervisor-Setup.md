@@ -150,9 +150,72 @@ xbuntu
 <img width="586" height="488" alt="{597D72D9-513D-4E0F-966D-8AFF462F7E93}" src="https://github.com/user-attachments/assets/21d4779b-7157-4038-a688-7403aedd59a1" />
 <img width="662" height="433" alt="{97C8783F-4473-4E42-9C84-2A253CFA759D}" src="https://github.com/user-attachments/assets/7ee4a28c-f296-41d0-b8ac-8fbdc45a78c3" />
 
+### Firewall Setup
 
-vyos vyos (login)
+1. 
+<img width="962" height="544" alt="image" src="https://github.com/user-attachments/assets/305bb8c9-8cee-48ba-9adb-167bd1681391" />
 
+2. Power on
+
+user: vyos
+
+passwd: vyos 
+
+3.
+
+```sh
+
+install image
+
+yes
+
+skip defaults
+
+Choose the image
+
+passwd: RoxiBoxi
+
+reboot
+
+```
+
+4. 
+
+```sh
+configure
+
+show interfaces
+
+delete interfaces ethernet eth0 hw-id
+
+delete interfaces ethernet eth1 hw-id
+
+commit
+
+save
+
+show interfaces
+
+set service ssh listen-address 0.0.0.0
+
+commit
+
+save
+
+exit
+
+poweroff
+
+```sh
+
+5. Take a snapshot named baseline
+
+6. Add a new network adapter and change it to 480WAN
+
+```sh
+
+
+```
 https://github.com/seraphimgerber/SEC-480-Advanced-Topics-in-Cyber-Security/wiki/Milestone-1-%E2%80%90-Bare-Metal-ESXI-Setup
 
 https://github.com/ConnorEast/Tech-Journal/wiki/%28480%29-Milestone-1
