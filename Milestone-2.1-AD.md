@@ -44,7 +44,57 @@ Select 9: Change timezone to Eastern
 
 <img width="434" height="243" alt="{56EA08E6-1441-4502-A40D-069190F44519}" src="https://github.com/user-attachments/assets/eea9e468-7fc0-47ed-b9b0-bf43ea6b21cd" />
 
-Select 6: Install updates - ALL (you will need an internet connection, or it will say ‘no applicable updates’)
+Select 6: Search and Install updates - ALL (you will need an internet connection, or it will say ‘no applicable updates’)
 
 <img width="502" height="177" alt="{2F697961-A408-4FF3-8038-83AA33F99A95}" src="https://github.com/user-attachments/assets/b9c0d709-0864-4673-b56b-18eaed82bfd6" />
+
+8. Restart
+
+## Install VM Tools
+
+1. 480-AD, Actions, GuesOS, VM
+ 
+<img width="1279" height="866" alt="{F96C95B1-7918-4FF2-8496-679ABAC2258C}" src="https://github.com/user-attachments/assets/9627f716-a1c9-4fd6-ae4d-5d9fd820e9a7" />
+
+2. File explorer, DVD drive, Setup 64> Typical Setup type > Restart
+
+3. On Internet Explorer, go to Sysprep script link: https://tinyurl.com/480sysprep 
+
+```sh
+Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0
+
+Start-Service sshd
+
+Set-Service -Name sshd -StartupType 'Automatic'
+
+Set-ItemProperty "HKLM:\Software\Microsoft\Powershell\1\ShellIds" -Name ConsolePrompting -Value $true
+
+New-ItemProperty -Path HKLM:\SOFTWARE\OpenSSH -Name DefaultShell -Value "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" -PropertyType String -Force
+
+Write-Host "Create a deployer user: Enter Password"
+
+$pw = Read-Host -AsSecureString  (RoxiRules32)
+
+New-LocalUser -Name deployer -Password $pw -AccountNeverExpires -PasswordNeverExpires:$true
+
+Add-LocalGroupMember -Group Administrators -Member deployer
+
+Write-Host "Pull down unattend.xml and then sysprep the box"
+
+wget https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/windows/unattend.xml -Outfile C:\Unattend.xml
+
+```
+restart
+
+```sh
+C:\Windows\System32\Sysprep\sysprep.exe /oobe /generalize /unattend:C:\unattend.xml
+
+Write-Host "Set Power to High Performance"
+
+powercfg -setactive 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c
+```
+4. 
+
+<img width="252" height="181" alt="{8D2F7E7B-062D-42BA-A098-7AF7649B4D3C}" src="https://github.com/user-attachments/assets/1edc6594-6e51-406f-99d2-758dc6ab6778" />
+
 
