@@ -97,4 +97,25 @@ powercfg -setactive 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c
 
 <img width="252" height="181" alt="{8D2F7E7B-062D-42BA-A098-7AF7649B4D3C}" src="https://github.com/user-attachments/assets/1edc6594-6e51-406f-99d2-758dc6ab6778" />
 
+5.  shut down and remove the CD/ISO from the VM in VM settings in ESXI
+
+6. Remove the network adapter and add it again to get a 0000 MAC
+
+<img width="765" height="182" alt="{F1B86852-E960-4243-8A8F-2A8814759919}" src="https://github.com/user-attachments/assets/1f0ab4e3-334e-406a-ad79-ebe7b933f84e" />
+
+7. Powered off, take a baseline snapshot
+
+## AD Setup
+
+Administrator: RoxiRules32
+
+1. Log on to set IP and hostname
+
+<img width="396" height="121" alt="{2D806BD0-F82D-4403-B0B8-C6149E4F5235}" src="https://github.com/user-attachments/assets/22e19e06-065b-4248-8fab-cb17807da81c" />
+
+<img width="784" height="203" alt="{2D8B7D46-0229-4A93-A943-1CDE63337C24}" src="https://github.com/user-attachments/assets/0c961038-f8c1-49e3-ae89-e7a830aa11c9" />
+
+<img width="401" height="452" alt="{1FB4E67A-2BCC-48F6-A6FC-AE0EB6421C33}" src="https://github.com/user-attachments/assets/0285ec3e-d00c-41ea-bf80-f120233e9697" />
+
+
 
