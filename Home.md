@@ -8,3 +8,10 @@
 
 
 [[ Milestone 1 - Hypervisor Setup ]]
+
+# Week 3
+
+[[ Milestone 2.1 AD ]]
+
+[[ Milestone 2.2 vCenter]]
+
