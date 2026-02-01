@@ -7,6 +7,7 @@ https://192.168.3.208/ui/#/host/vms/2
 | ESXi Host Client   | root    | RoxiRules32   |
 | vyos     | vyso       | RoxiBoxi      |
 | Xubuntu | ina, inag  | RoxiRules480, RoxiBoxi  |
+| AD | deployer  |  RoxiRules32 |
 # Topology
 
 <img width="692" height="540" alt="image" src="https://github.com/user-attachments/assets/bf5e94a0-1ab4-401e-83b4-8016b798d68b" />
