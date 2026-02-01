@@ -119,4 +119,69 @@ Administrator: RoxiRules32
 
 2. SSH from Xubuntu to dc1
 
+<img width="559" height="275" alt="image" src="https://github.com/user-attachments/assets/acc8408c-056a-4344-81ce-496a440c9030" />
 
+3. Check that you correctly changed the segment to 480-WAN set an ip of 10.0.17.4/24 and a hostname of dc1, and set DNS and Gateway pointing to vyos:10.0.17.2 initially 
+
+### configurations:
+
+1. Install
+`Install-WindowsFeature -name AD-Domain-Services -IncludeManagementTools`
+
+2. add (yourname.local) and dns
+
+`Install-ADDSForest -DomainName "ina.local" -InstallDns`
+
+4. Set the SafeAdmin Password and say yes
+
+<img width="777" height="83" alt="image" src="https://github.com/user-attachments/assets/d13a9e79-da2f-48da-8c9a-28d96bd279c6" />
+
+5. Check DNS Installed
+
+`Get-WindowsFeature -Name DNS`
+
+6. Add a reverse lookup zone for the PTR records
+
+`Add-DnsServerPrimaryZone -NetworkID "10.0.17.0/24" -ReplicationScope "Forest"`
+
+7. A records
+
+```sh
+# vcenter at 10.0.17.3
+Add-DnsServerResourceRecordA -Name "vcenter" -ZoneName "yourname.local" -IPv4Address "10.0.17.3"
+
+# 480-fw at 10.0.17.2
+Add-DnsServerResourceRecordA -Name "480-fw" -ZoneName "yourname.local" -IPv4Address "10.0.17.2"
+
+# xubuntu-wan at 10.0.17.100
+Add-DnsServerResourceRecordA -Name "xubuntu-wan" -ZoneName "yourname.local" -IPv4Address "10.0.17.100"
+
+```
+
+8. Create PTR entries 
+
+```sh
+# vcenter PTR
+Add-DnsServerResourceRecordPtr -Name "3" -ZoneName "17.0.10.in-addr.arpa" -PtrDomainName "vcenter.yourname.local"
+
+# 480-fw PTR
+Add-DnsServerResourceRecordPtr -Name "2" -ZoneName "17.0.10.in-addr.arpa" -PtrDomainName "480-fw.yourname.local"
+
+# xubuntu-wan PTR
+Add-DnsServerResourceRecordPtr -Name "100" -ZoneName "17.0.10.in-addr.arpa" -PtrDomainName "xubuntu-wan.yourname.local"
+
+# dc1 PTR (A record already exists from AD installation)
+Add-DnsServerResourceRecordPtr -Name "4" -ZoneName "17.0.10.in-addr.arpa" -PtrDomainName "dc1.yourname.local"
+```
+
+
+
+
+
+enable remote desktop via powershell
+install dhcp services
+this is a good [reference](https://medium.com/@droidmlwr/install-ad-ds-dns-and-dhcp-using-powershell-on-windows-server-2016-ac331e5988a7)
+create a dhcp scope from 10.0.17.101-150
+router should be 10.0.17.2
+dns server should be 10.0.17.4
+make sure to create a named domain admin (yourname-adm.yourlastname.local)
