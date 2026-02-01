@@ -174,14 +174,68 @@ Add-DnsServerResourceRecordPtr -Name "100" -ZoneName "17.0.10.in-addr.arpa" -Ptr
 Add-DnsServerResourceRecordPtr -Name "4" -ZoneName "17.0.10.in-addr.arpa" -PtrDomainName "dc1.yourname.local"
 ```
 
+Check it worked
 
+```sh
+ # Verify all A records
+Get-DnsServerResourceRecord -ZoneName "yourname.local" -RRType A
 
+# Verify all PTR records
+Get-DnsServerResourceRecord -ZoneName "17.0.10.in-addr.arpa" -RRType PTR```
 
+<img width="779" height="196" alt="image" src="https://github.com/user-attachments/assets/1d85741c-cd8e-4355-87e0-05d8fce7c9f4" />
 
-enable remote desktop via powershell
-install dhcp services
+<img width="783" height="170" alt="image" src="https://github.com/user-attachments/assets/3393aaeb-ff84-4dee-b0d9-c368d24e0d3b" />
+
+9. enable remote desktop via powershell
+
+```sh
+Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -Name "fDenyTSConnections" -Value 0
+
+Enable-NetFirewallRule -DisplayGroup "Remote Desktop"
+```
+10. install dhcp services
+
 this is a good [reference](https://medium.com/@droidmlwr/install-ad-ds-dns-and-dhcp-using-powershell-on-windows-server-2016-ac331e5988a7)
-create a dhcp scope from 10.0.17.101-150
-router should be 10.0.17.2
-dns server should be 10.0.17.4
-make sure to create a named domain admin (yourname-adm.yourlastname.local)
+
+`Install-WindowsFeature -name DHCP -IncludeManagementTools`
+
+<img width="694" height="114" alt="image" src="https://github.com/user-attachments/assets/eef1709e-9335-4cc0-a383-44a2db00ae7c" />
+
+11. Authorize
+
+`Add-DhcpServerInDC -DnsName dc1.yourname.local -IPAddress 10.0.17.4`
+
+12. create a dhcp scope from 10.0.17.101-150 
+
+`Add-DhcpServerv4Scope -Name "480-WAN-Scope" -StartRange 10.0.17.101 -EndRange 10.0.17.150 -SubnetMask 255.255.255.0 -State Active`
+
+13. Router should be 10.0.17.2
+
+`Set-DhcpServerv4OptionValue -ScopeId 10.0.17.0 -Router 10.0.17.2`
+
+
+14. dns server should be 10.0.17.4
+
+`Set-DhcpServerv4OptionValue -ScopeId 10.0.17.0 -DnsServer 10.0.17.4`
+
+15. create a named domain admin (yourname-adm.yourlastname.local) 
+
+```sh
+# Create the user account
+New-ADUser -Name "ina-adm" -SamAccountName "ina-adm" -UserPrincipalName "ina-adm@ina.local" -AccountPassword (ConvertTo-SecureString "RoxiRules32" -AsPlainText -Force) -Enabled $true
+
+# Add the user to Domain Admins group
+Add-ADGroupMember -Identity "Domain Admins" -Members "ina-adm"
+```
+<img width="787" height="142" alt="image" src="https://github.com/user-attachments/assets/de4c43c9-ef7e-4114-ae1c-f48555057033" />
+
+# Deliverables
+
+Checking PTR and A records
+
+<img width="535" height="375" alt="image" src="https://github.com/user-attachments/assets/01ee0daf-e3e6-4055-b4f0-44df3cbd0166" />
+<img width="397" height="46" alt="image" src="https://github.com/user-attachments/assets/d458d10a-b3c2-408c-9dc3-5222fa729930" />
+
+
+
