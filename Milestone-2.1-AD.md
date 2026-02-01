@@ -117,5 +117,6 @@ Administrator: RoxiRules32
 
 <img width="401" height="452" alt="{1FB4E67A-2BCC-48F6-A6FC-AE0EB6421C33}" src="https://github.com/user-attachments/assets/0285ec3e-d00c-41ea-bf80-f120233e9697" />
 
+2. SSH from Xubuntu to dc1
 
 
