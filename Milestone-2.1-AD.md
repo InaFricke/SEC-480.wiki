@@ -231,11 +231,20 @@ Add-ADGroupMember -Identity "Domain Admins" -Members "ina-adm"
 <img width="787" height="142" alt="image" src="https://github.com/user-attachments/assets/de4c43c9-ef7e-4114-ae1c-f48555057033" />
 
 # Deliverables
+# 1. Network Configuration - Shows IP 10.0.17.4/24, gateway 10.0.17.2, hostname dc1
+Get-NetIPConfiguration
 
-Checking PTR and A records
+# 2. Active Directory Domain - Confirms ina.local domain is installed
+Get-ADDomain
 
-<img width="535" height="375" alt="image" src="https://github.com/user-attachments/assets/01ee0daf-e3e6-4055-b4f0-44df3cbd0166" />
-<img width="397" height="46" alt="image" src="https://github.com/user-attachments/assets/d458d10a-b3c2-408c-9dc3-5222fa729930" />
+# 3. DNS Records - Displays all DNS records in ina.local zone
+Get-DnsServerResourceRecord -ZoneName "ina.local"
 
+# 4. DHCP Scope - Shows active scope 10.0.17.101-150 with options
+Get-DhcpServerv4Scope
 
+# 5. All AD Users - Shows all domain users including ina-adm
+Get-ADUser -Filter *
 
+# 6. Domain Admin Group - Verifies ina-adm is in Domain Admins
+Get-ADPrincipalGroupMembership ina-adm
