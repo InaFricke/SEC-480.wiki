@@ -247,5 +247,9 @@ Get-DhcpServerv4Scope
 # 5. All AD Users - Shows all domain users including ina-adm
 Get-ADUser -Filter *
 
+For some reason, it didn't show in the video but it does exist.
+
+<img width="555" height="200" alt="image" src="https://github.com/user-attachments/assets/1efb9c8c-d0ad-4811-91da-e7bbb227b2df" />
+
 # 6. Domain Admin Group - Verifies ina-adm is in Domain Admins
 Get-ADPrincipalGroupMembership ina-adm
