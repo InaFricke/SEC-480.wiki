@@ -181,7 +181,8 @@ Check it worked
 Get-DnsServerResourceRecord -ZoneName "yourname.local" -RRType A
 
 # Verify all PTR records
-Get-DnsServerResourceRecord -ZoneName "17.0.10.in-addr.arpa" -RRType PTR```
+Get-DnsServerResourceRecord -ZoneName "17.0.10.in-addr.arpa" -RRType PTR
+```
 
 <img width="779" height="196" alt="image" src="https://github.com/user-attachments/assets/1d85741c-cd8e-4355-87e0-05d8fce7c9f4" />
 
