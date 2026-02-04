@@ -15,3 +15,9 @@
 
 [[ Milestone 2.2 vCenter]]
 
+# Week 4
+
+[[Milestone 3 - vCenter SSO]]
+
+[[Milestone 4 - PowerCLI and Linked Clones]]
+
