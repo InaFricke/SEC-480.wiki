@@ -68,10 +68,39 @@ Then Services > select ntpd > start
 
 <img width="1032" height="824" alt="image" src="https://github.com/user-attachments/assets/57e194cd-584a-4b51-98bb-b218a19205a0" />
 
-5. 
+5. Select install > Deploy > accept
+
+6. 
+<img width="1014" height="588" alt="{654157F4-F26C-44D1-8937-8391E5B3B3E7}" src="https://github.com/user-attachments/assets/6d221222-1fe6-4383-9740-99bbd004476c" />
+
+RoxiRules32
 
 
+7. 
+<img width="1007" height="576" alt="{EB0AC78A-6196-4F5C-AB74-AA33A8CAC611}" src="https://github.com/user-attachments/assets/0237160a-2ec4-4b31-a63b-6ce00d671b46" />
 
+RoxiRules32
 
+8. Select Tiny and default > Select datastore 2
+
+<img width="1014" height="652" alt="{270C7B57-4349-4437-9FA8-C2261B1C2B9F}" src="https://github.com/user-attachments/assets/e826c1f5-5dad-4685-bbc4-8d7037ea0f37" />
+
+9. 
+<img width="1005" height="743" alt="{D9E4F012-3B5D-4495-B933-5C6423175978}" src="https://github.com/user-attachments/assets/bf64ffed-85b3-4d65-9108-474fc467f41c" />
+
+10.
+<img width="700" height="599" alt="{81AF5F4A-E045-4034-8C84-65C21E9B40B1}" src="https://github.com/user-attachments/assets/bbfa1f8b-cfb6-44e0-9bf6-b77080772249" />
+
+11. 
+<img width="923" height="226" alt="{CC4CC46C-81C7-4873-A553-7EE651027702}" src="https://github.com/user-attachments/assets/6abbdf3f-a2ca-4fb0-baf6-dbd01d471ea3" />
+
+12. Proceed to Stage 2
+
+13. 
+<img width="1013" height="529" alt="{7188993E-B963-40C8-84A2-0665F56133E6}" src="https://github.com/user-attachments/assets/2d326967-299d-40d8-aa4c-cda5d5588852" />
+
+14. Error
+<img width="1015" height="507" alt="{8ECF6156-2C7D-4E73-A6BD-D366F1BF677A}" src="https://github.com/user-attachments/assets/f1c60511-dbbf-4191-8293-74663d68efe9" />
+<img width="536" height="79" alt="{9601E78D-BE91-4071-8551-BEB53F199B32}" src="https://github.com/user-attachments/assets/9f17cfd2-5628-491c-8f74-4e22edee2483" />
 
 
