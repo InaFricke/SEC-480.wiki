@@ -100,7 +100,7 @@ PW: RR32!
 <img width="572" height="470" alt="image" src="https://github.com/user-attachments/assets/f2d375cb-d8f6-47ad-b36f-0b9a5a1ac5b9" />
 
 
-14. I can login as Administrator which tecnically meets requirments but it will not let ina-adm in so I am creating a new user to troublshoot.
+14. It will not let ina-adm in so I am creating a new user to troublshoot.
 
 fricke-adm@ina.local
 RoxiRules32
@@ -113,12 +113,19 @@ add to the domain admins group
 15. 
 <img width="244" height="68" alt="image" src="https://github.com/user-attachments/assets/f48bb777-18a7-4557-8f7a-67227935a912" />
 
+16. Permissions were not right, so I had to log in as administrator and go in and manually add fricke-adm
+
+<img width="1568" height="674" alt="image" src="https://github.com/user-attachments/assets/1467652c-97ce-43b9-8286-5ec059e2c160" />
+
+<img width="1331" height="367" alt="image" src="https://github.com/user-attachments/assets/d3fccb0c-71c0-401f-851c-cc617764af69" />
+
+<img width="1272" height="793" alt="image" src="https://github.com/user-attachments/assets/536474cc-2b9d-4dca-a1eb-80ccbd978739" />
 
 ### Final thoughts
 
 1. I could not get the ntp pool to work but they are only off by a minute and I think 5 minutes is when it starts to matter.
 
-2. my ina-adm would not work so I had to make a new one.
+2. my ina-adm would not work so I had to make a new one, now I know it was not added in groups (I think)
 
 
 ### Video Requirements
