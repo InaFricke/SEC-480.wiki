@@ -121,6 +121,26 @@ add to the domain admins group
 2. my ina-adm would not work so I had to make a new one.
 
 
+### Video Requirements
 
+Deliverable Checklist:
+
+1. Show you're logged in as a domain administrator
+
+Display the vCenter interface
+Point out in the top-right corner that you're logged in as ina-adm2@ina.local (or administrator@ina.local)
+
+2. Show the AD connection and identity provider
+
+
+Administration → Single Sign On → Configuration → Identity Provider tab
+Show that ina.local is listed as an Active Directory identity source
+Show it's set as default (if applicable)
+
+3. Show Domain Admins in Global Permissions
+
+
+Administration → Access Control → Global Permissions
+Show that ina.local\Domain Admins has Administrator role
 
 
