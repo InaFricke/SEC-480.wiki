@@ -47,3 +47,80 @@ Restart the windows time service
 
 
 It would not connect to pool.ntp.org so I am moving on. 
+
+
+### Setting up Vcenter
+
+1. 
+<img width="519" height="109" alt="image" src="https://github.com/user-attachments/assets/2be327af-ea10-4905-bbb3-dc62403883b2" />
+
+2. 
+<img width="527" height="358" alt="image" src="https://github.com/user-attachments/assets/03a616c4-4777-4b12-9ec0-24ec0a4a7c0b" />
+
+3. 
+<img width="610" height="443" alt="image" src="https://github.com/user-attachments/assets/45ab980a-cc3b-4093-b5dd-adee1d7c6c62" />
+
+4. Visit https://vcenteer.ina.local 
+
+login: administrator@vcenter.ina.local
+
+PW: RR32!
+
+5. Select Administration > Under Single Sign-On, click Configuration
+
+<img width="1160" height="809" alt="image" src="https://github.com/user-attachments/assets/c2d7f740-d357-432b-a16e-6771d1bcf352" />
+
+6. click AD warning
+
+<img width="851" height="523" alt="image" src="https://github.com/user-attachments/assets/4f3c6058-f618-4fed-87a0-3d5d75d81fa4" />
+
+7. administrator@ina.local
+<img width="670" height="508" alt="image" src="https://github.com/user-attachments/assets/9fb1487a-ca79-4dab-b557-a88d32cf91e2" />
+
+8. Reset the box
+
+9. Add identity source
+
+<img width="759" height="428" alt="image" src="https://github.com/user-attachments/assets/51cebe86-8ede-4c16-88e4-1dadc0f353a6" />
+
+10. 
+
+<img width="166" height="127" alt="image" src="https://github.com/user-attachments/assets/6f8773dd-1e65-4991-8cef-6d4fcabc4489" />
+
+11. 
+
+<img width="575" height="469" alt="image" src="https://github.com/user-attachments/assets/db09e916-c94a-4df8-bd3f-7433724dae26" />
+
+12. 
+
+<img width="572" height="318" alt="image" src="https://github.com/user-attachments/assets/896b7a94-837f-4137-abe4-66b0d71be5bb" />
+
+13. Set as default, repeat
+<img width="706" height="505" alt="image" src="https://github.com/user-attachments/assets/0db2e638-7f01-42c5-89e7-53f6543aaa24" />
+<img width="572" height="470" alt="image" src="https://github.com/user-attachments/assets/f2d375cb-d8f6-47ad-b36f-0b9a5a1ac5b9" />
+
+
+14. I can login as Administrator which tecnically meets requirments but it will not let ina-adm in so I am creating a new user to troublshoot.
+
+fricke-adm@ina.local
+RoxiRules32
+
+add to the domain admins group
+
+<img width="426" height="371" alt="image" src="https://github.com/user-attachments/assets/bd0303e3-6462-4b16-bf1e-6f679315be65" />
+<img width="452" height="252" alt="image" src="https://github.com/user-attachments/assets/9f1fabf9-7f32-4a55-aeb7-d91fbb3b0196" />
+
+15. 
+<img width="244" height="68" alt="image" src="https://github.com/user-attachments/assets/f48bb777-18a7-4557-8f7a-67227935a912" />
+
+
+### Final thoughts
+
+1. I could not get the ntp pool to work but they are only off by a minute and I think 5 minutes is when it starts to matter.
+
+2. my ina-adm would not work so I had to make a new one.
+
+
+
+
+
