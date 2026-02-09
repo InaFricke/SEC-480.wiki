@@ -94,3 +94,21 @@ Xubuntu Base
 <img width="343" height="360" alt="image" src="https://github.com/user-attachments/assets/798cfd15-a93c-4a8c-9494-aee151968bea" />
 
 2. 
+<img width="340" height="189" alt="image" src="https://github.com/user-attachments/assets/b97a669a-5a59-4bdb-abc3-3f10b5e920ef" />
+
+
+### Xubuntu Base
+
+1. upload to the ISO folder
+
+<img width="742" height="507" alt="image" src="https://github.com/user-attachments/assets/bf1a7a42-cc75-4d3e-994b-2b03fdbbd534" />
+
+2. Create a new VM in the Base folder > defaults until 6 > 
+
+<img width="761" height="510" alt="image" src="https://github.com/user-attachments/assets/5b696722-42ca-4005-8b69-fa069aee3fc1" />
+
+<img width="445" height="387" alt="image" src="https://github.com/user-attachments/assets/d24ffcb9-2a2d-44a5-8cec-494f2f6dbb00" />
+
+<img width="409" height="213" alt="image" src="https://github.com/user-attachments/assets/53234736-04ff-4f27-93e7-3e23c6188a20" />
+
+3. 
