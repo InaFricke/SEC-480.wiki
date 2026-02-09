@@ -105,10 +105,17 @@ Xubuntu Base
 
 2. Create a new VM in the Base folder > defaults until 6 > 
 
+<img width="773" height="302" alt="image" src="https://github.com/user-attachments/assets/4b127f87-ebcd-4711-91b9-69896134a8a0" />
+
 <img width="761" height="510" alt="image" src="https://github.com/user-attachments/assets/5b696722-42ca-4005-8b69-fa069aee3fc1" />
 
-<img width="445" height="387" alt="image" src="https://github.com/user-attachments/assets/d24ffcb9-2a2d-44a5-8cec-494f2f6dbb00" />
+<img width="464" height="450" alt="image" src="https://github.com/user-attachments/assets/b6f0edb5-54a9-4f31-ade8-483310babc03" />
 
-<img width="409" height="213" alt="image" src="https://github.com/user-attachments/assets/53234736-04ff-4f27-93e7-3e23c6188a20" />
+<img width="333" height="163" alt="image" src="https://github.com/user-attachments/assets/68caf9ba-37d7-4918-b52d-1a40046ab8ff" />
 
-3. 
+<img width="1361" height="556" alt="image" src="https://github.com/user-attachments/assets/ab5e1076-9f73-4574-95ca-11a6d7e1ce77" />
+
+3. Power it on
+
+<img width="1361" height="556" alt="image" src="https://github.com/user-attachments/assets/bd1de676-5cac-4df9-8cb0-541dd8b4dfb3" />
+
