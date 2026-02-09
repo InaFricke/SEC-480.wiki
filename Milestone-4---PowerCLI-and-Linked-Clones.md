@@ -49,16 +49,48 @@ Set-PowerCLIConfiguration -Scope User -ParticipateInCEIP $false
 
 ##### Extracting base snapshots
 
-1. 
-<img width="425" height="128" alt="image" src="https://github.com/user-attachments/assets/107be1ac-1718-4bac-b19c-ee3ee1e064e4" />
+<img width="814" height="579" alt="image" src="https://github.com/user-attachments/assets/242b82a9-b76c-478b-b92e-f6464bcd6dfa" />
+
+<img width="819" height="45" alt="image" src="https://github.com/user-attachments/assets/077c5314-0940-458f-bf8f-363dd8cd1a06" />
+
+The linked clone is now created.
+
+##### Create base vm from the linked clone (independent versions)
+
+<img width="903" height="25" alt="image" src="https://github.com/user-attachments/assets/74320b14-adbe-4827-a1a4-ebd807c3a15c" />
+
+
+<img width="442" height="101" alt="image" src="https://github.com/user-attachments/assets/6d7303d8-12ee-4275-ba95-c46a947c0ce3" />
+
+
+<img width="535" height="106" alt="image" src="https://github.com/user-attachments/assets/8d2947a9-0fc7-46dc-9ba8-720c2eea319a" />
+
+Remove linked clone
+
+<img width="731" height="495" alt="image" src="https://github.com/user-attachments/assets/3291076d-72c2-4be8-9a86-e2d663b7e789" />
+
+### Script Creation
+
+1. New-Item cloner.ps1
+
+2. Invoke-Item cloner.ps1
+
+<img width="569" height="833" alt="image" src="https://github.com/user-attachments/assets/2be28322-36db-4966-8e31-6bf3b23330cc" />
+
+Vyos Base
+
+<img width="838" height="701" alt="image" src="https://github.com/user-attachments/assets/cadafcb4-e37c-4ac8-8888-e4e3b0674b49" />
+
+Xubuntu Base
+
+<img width="843" height="481" alt="image" src="https://github.com/user-attachments/assets/fb18d5da-6f54-4483-9e48-937cc09784db" />
+
+### Org
+
+1. Create PROD and BASEVM folders
+
+<img width="742" height="345" alt="image" src="https://github.com/user-attachments/assets/dd9d551c-928e-4ccc-b64d-fe5c85902aa5" />
+
+<img width="343" height="360" alt="image" src="https://github.com/user-attachments/assets/798cfd15-a93c-4a8c-9494-aee151968bea" />
 
 2. 
-<img width="666" height="225" alt="image" src="https://github.com/user-attachments/assets/4880ddd1-29db-41f1-b369-d86f25abb01e" />
-
-<img width="643" height="135" alt="image" src="https://github.com/user-attachments/assets/3f4ad9ea-3a4f-46c1-8312-f0fa59da5bcb" />
-
-<img width="515" height="240" alt="image" src="https://github.com/user-attachments/assets/96ef4904-ad7f-4fa0-a110-2e3629e57791" />
-
-3. 
-<img width="454" height="58" alt="image" src="https://github.com/user-attachments/assets/5ec3dbcc-c48a-4049-9e85-5721b8a9ff52" />
-
