@@ -195,3 +195,4 @@ shutdown -h now
 <img width="846" height="553" alt="image" src="https://github.com/user-attachments/assets/84fd40d0-45f9-4c37-97ba-14a6ebb752c7" />
 
 4. vyos.linked
+<img width="842" height="569" alt="image" src="https://github.com/user-attachments/assets/9383f0fc-cb90-4455-9033-5dbaf5a0b817" />
