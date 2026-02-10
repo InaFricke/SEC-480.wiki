@@ -159,5 +159,12 @@ sudo sysctl -w net.ipv6.conf.lo.disable_ipv6=1
 
 <img width="487" height="361" alt="image" src="https://github.com/user-attachments/assets/fcf375e6-edfd-460f-89ae-1d137f3eaeaf" />
 
-12.
+### VYOS Base
+
+1. power on
+
+2. log in, vyos, RoxiBoxi
+
+3. 
+
 
