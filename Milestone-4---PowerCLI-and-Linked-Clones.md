@@ -182,4 +182,16 @@ shutdown -h now
 ```
 4. Remove anything in CD (I did this a while ago), take baseline snapshot (also already has it, so I'm a little confused)
 
+### Linked Clones
 
+1. Made script
+
+<img width="802" height="703" alt="image" src="https://github.com/user-attachments/assets/58614a96-0d7b-4295-a947-21cc1fb882cc" />
+
+2. ubuntu.linked
+<img width="849" height="537" alt="image" src="https://github.com/user-attachments/assets/ae864ba6-7c01-4fa2-8080-a4537a1e37b3" />
+
+3. gui.linked
+<img width="846" height="553" alt="image" src="https://github.com/user-attachments/assets/84fd40d0-45f9-4c37-97ba-14a6ebb752c7" />
+
+4. vyos.linked
