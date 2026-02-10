@@ -167,4 +167,19 @@ sudo sysctl -w net.ipv6.conf.lo.disable_ipv6=1
 
 3. 
 
+```sh
+
+configure
+set service ssh listen-address 0.0.0.0
+set interfaces ethernet eth0 address dhcp
+delete interfaces ethernet eth0 hw-id
+delete interfaces ethernet eth1 hw-id
+commit
+save
+exit
+shutdown -h now
+
+```
+4. Remove anything in CD (I did this a while ago), take baseline snapshot (also already has it, so I'm a little confused)
+
 
