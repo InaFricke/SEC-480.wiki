@@ -127,4 +127,37 @@ Xubuntu Base
 
 <img width="825" height="231" alt="image" src="https://github.com/user-attachments/assets/0f83043f-51a0-40bb-9210-630556955840" />
 
+6. Remove ISO and reboot
+
+7. Login and run
+
+```sh
+sudo sysctl -w net.ipv6.conf.all.disable_ipv6=1
+sudo sysctl -w net.ipv6.conf.default.disable_ipv6=1
+sudo sysctl -w net.ipv6.conf.lo.disable_ipv6=1
+
+```
+
+8. DNS
+
+<img width="242" height="26" alt="image" src="https://github.com/user-attachments/assets/1cef9d07-0fb2-4225-8756-529b0b0854b7" />
+
+<img width="208" height="132" alt="image" src="https://github.com/user-attachments/assets/8d5a5ecb-bcf0-4393-b654-924c424a8e45" />
+
+`sudo netplan apply`
+
+9.
+<img width="617" height="18" alt="image" src="https://github.com/user-attachments/assets/222136bb-6158-462f-a446-91210b7bf74d" />
+
+<img width="164" height="20" alt="image" src="https://github.com/user-attachments/assets/739028e5-dedc-493d-a3ed-1f8eafcecd80" />
+
+<img width="286" height="32" alt="image" src="https://github.com/user-attachments/assets/36a2ee88-8db7-4ac8-a377-4a0709cc33d1" />
+
+10. `sudo shutdown -h now`
+
+11. I accidentally removed the CD drive completely. Then, take a snapshot named baseline
+
+<img width="487" height="361" alt="image" src="https://github.com/user-attachments/assets/fcf375e6-edfd-460f-89ae-1d137f3eaeaf" />
+
+12.
 
