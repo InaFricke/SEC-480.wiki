@@ -119,3 +119,12 @@ Xubuntu Base
 
 <img width="1361" height="556" alt="image" src="https://github.com/user-attachments/assets/bd1de676-5cac-4df9-8cb0-541dd8b4dfb3" />
 
+4. Create user, RoxiRules32
+
+<img width="1100" height="307" alt="image" src="https://github.com/user-attachments/assets/1cea31e7-a12e-40fe-be50-e16219ba0c10" />
+
+5. Install openssh
+
+<img width="825" height="231" alt="image" src="https://github.com/user-attachments/assets/0f83043f-51a0-40bb-9210-630556955840" />
+
+
