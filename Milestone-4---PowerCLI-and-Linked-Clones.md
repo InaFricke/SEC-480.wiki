@@ -196,3 +196,8 @@ shutdown -h now
 
 4. vyos.linked
 <img width="842" height="569" alt="image" src="https://github.com/user-attachments/assets/9383f0fc-cb90-4455-9033-5dbaf5a0b817" />
+
+#### DHCP linked clone proof
+
+<img width="808" height="241" alt="image" src="https://github.com/user-attachments/assets/c1c72dc1-57a6-4400-8481-407e0fc1e821" />
+
