@@ -22,7 +22,7 @@ Milestone 5 - 480.psm1 '480-Utils'
 
 * New Clone Name
 
-4. Validate Each One
+4. Validate Each One (Single validation)
 
 If invalid: Print valid options
 
