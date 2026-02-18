@@ -28,6 +28,9 @@ If invalid: Print valid options
 
 5. Exit 
 
+I worked with Claude to create this script
+
+
 ```sh
 # Propmt for variables
 
