@@ -25,4 +25,7 @@
 
 [[Milestone 5 - 480.psm1 '480-Utils']]
 
+# Week 7
+
+[[Milestone 6 - Blue Network and vyos Provisioning SP26]]
 
