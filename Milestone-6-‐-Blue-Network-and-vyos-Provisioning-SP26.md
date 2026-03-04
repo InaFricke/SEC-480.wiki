@@ -284,6 +284,6 @@ Add the functions to the export line `Export-ModuleMember -Function New-VMClone,
 In the driver ps1 add calls
 
 ```sh
-Start-LabVM -VMName "blue1-fw"
-Stop-LabVM -VMName "blue1-fw"
+Start-LabVM -VMName "blueX-fw"
+Stop-LabVM -VMName "blueX-fw"
 ```
