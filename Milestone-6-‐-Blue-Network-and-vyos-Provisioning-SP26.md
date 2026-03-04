@@ -230,7 +230,18 @@ function Get-IP {
 
 # 6.2 blueX-fw and more utility functions
 
-Deliverable 2.  Use your cloning feature to create a new linked clone of your vyos base image called blueX-fw
+## Deliverable 2.  Use your cloning feature to create a new linked clone of your vyos base image called blueX-fw
 Leave this VM powered off for now
+
+<img width="629" height="400" alt="{E71CEC0F-42ED-48E4-AA36-F5C9B6B8A0F4}" src="https://github.com/user-attachments/assets/a2eeffed-b19d-4c99-a7c3-e5326bac6602" />
+
+<img width="755" height="725" alt="{ADA914DA-78B2-4C42-A4C2-6FBA2CBABCFD}" src="https://github.com/user-attachments/assets/b2e7c572-e21f-42d2-943b-2d9fabdd863a" />
+
+<img width="467" height="301" alt="{5B3CF1BB-8805-4F10-8CE8-6F7D637DA183}" src="https://github.com/user-attachments/assets/b28a7601-8ecd-4a18-b9d4-95376cefc8e2" />
+
+## Deliverable 3.  Create a utility function within 480-utils.ps1 that will start a VM or VMs with by name. 
+Add functions to start and stop VMs
+Tips: Powercli commands are Start-VM and Stop-VM
+Make sure to call your function something different than the PowerCli command as it can cause issues
 
 
