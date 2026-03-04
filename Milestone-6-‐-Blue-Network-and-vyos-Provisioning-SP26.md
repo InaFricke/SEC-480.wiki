@@ -394,6 +394,13 @@ sudo apt install sshpass python3-paramiko git -y
 sudo apt-add-repository ppa:ansible/ansible
 sudo apt update
 sudo apt install ansible -y
-ansible --version```
+ansible --version
+```
 
-2. 
+2. Create your ansible directory and inventory
+
+```sh
+bashmkdir -p /home/inag/SEC-480-GIT/SEC-480/ansible
+cd /home/inag/SEC-480-GIT/SEC-480/ansible
+nano inventory
+```
