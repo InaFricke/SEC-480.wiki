@@ -227,3 +227,10 @@ function Get-IP {
     }
 }
 ```
+
+# 6.2 blueX-fw and more utility functions
+
+Deliverable 2.  Use your cloning feature to create a new linked clone of your vyos base image called blueX-fw
+Leave this VM powered off for now
+
+
