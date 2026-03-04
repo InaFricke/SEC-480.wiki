@@ -383,3 +383,17 @@ function Set-Network {
             Where-Object { $_.Name -eq "Network adapter $AdapterNumber" })
 }
 ```
+
+# 6.3
+
+1. update and install Ansible and dependencies
+
+```sh
+sudo apt update
+sudo apt install sshpass python3-paramiko git -y
+sudo apt-add-repository ppa:ansible/ansible
+sudo apt update
+sudo apt install ansible -y
+ansible --version```
+
+2. 
