@@ -255,8 +255,8 @@ function Start-LabVM {
     # Retrieve VM object
     $vm = Get-VM -Name $VMName -ErrorAction Stop
 
-    # Start the VM
-    Start-VM -VM $vm -Confirm:$false
+    # Start the VM (out null stops double output)
+    Start-VM -VM $vm -Confirm:$false | Out-Null
 
     # Return updated VM object
     return (Get-VM -Name $VMName)
@@ -272,7 +272,7 @@ function Stop-LabVM {
     $vm = Get-VM -Name $VMName -ErrorAction Stop
 
     # Stop the VM
-    Stop-VM -VM $vm -Confirm:$false
+    Stop-VM -VM $vm -Confirm:$false | Out-Null
 
     # Return updated VM object
     return (Get-VM -Name $VMName)
@@ -287,3 +287,11 @@ In the driver ps1 add calls
 Start-LabVM -VMName "blueX-fw"
 Stop-LabVM -VMName "blueX-fw"
 ```
+
+I commented everything out except for Start-LabVM 
+
+<img width="380" height="279" alt="{BBF4E931-7CAA-4FB8-932D-D2967D189B7E}" src="https://github.com/user-attachments/assets/ce5d43b6-ae0a-44a5-8c69-94760721be5f" />
+
+<img width="439" height="108" alt="{EECBD8D0-E07E-45C6-ABC3-5FE542FE8BE3}" src="https://github.com/user-attachments/assets/097f958d-ef14-4434-8917-081dec59fbec" />
+
+##
