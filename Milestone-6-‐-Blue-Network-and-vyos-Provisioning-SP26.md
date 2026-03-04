@@ -284,8 +284,8 @@ Add the functions to the export line `Export-ModuleMember -Function New-VMClone,
 In the driver ps1 add calls
 
 ```sh
-Start-LabVM -VMName "blueX-fw"
-Stop-LabVM -VMName "blueX-fw"
+Start-LabVM -VMName $cloneName
+Stop-LabVM -VMName $cloneName
 ```
 
 I commented everything out except for Start-LabVM 
@@ -294,4 +294,92 @@ I commented everything out except for Start-LabVM
 
 <img width="439" height="108" alt="{EECBD8D0-E07E-45C6-ABC3-5FE542FE8BE3}" src="https://github.com/user-attachments/assets/097f958d-ef14-4434-8917-081dec59fbec" />
 
-##
+## Deliverable 4.  Create a utility function called Set-Network within 480-utils.ps1 that sets a virtual machine network adapter to the network of your choice.  In your video, demonstrate this against the internal eth1 interface on fw-blue1.
+Add a function (e.g. Called Set-Network)  that lets you set the network on the different interfaces on a VM
+
+I had to rewrite parts of the script; the ones on GitHub are the final versions for 6.2 deliverables. 
+
+
+Code additions to driver
+```sh
+# Add second adapter if necessary
+$adapters = Get-NetworkAdapter -VM $CloneName
+if ($adapters.Count -lt 2) {
+    # Add second adapter for adapter 2
+    New-NetworkAdapter -VM $CloneName -NetworkName $Network2 -StartConnected $true
+}
+
+# Set networks
+$networks = @($Network1, $Network2)
+$adapters = Get-NetworkAdapter -VM $CloneName  # Refresh adapters list
+
+for ($i = 0; $i -lt $adapters.Count; $i++) {
+    Set-Network -VMName $CloneName -AdapterNumber ($i + 1) -NetworkName $networks[$i]
+}
+```
+
+Code additions to utils
+
+```sh
+# Adds a network adapter
+function New-NetworkAdapter {
+    param (
+        [Parameter(Mandatory = $true)]
+        [string]$VM,                  # Name of the VM
+
+        [Parameter(Mandatory = $true)]
+        [string]$NetworkName,         # Target portgroup/network to connect to
+
+        [bool]$StartConnected = $true # Whether the adapter should start connected
+    )
+
+    # Get the VM object
+    $vmObject = Get-VM -Name $VM -ErrorAction Stop
+
+    # Check if the network exists on the host
+    $network = Get-VirtualNetwork -Name $NetworkName -ErrorAction Stop
+
+    # Add the new network adapter
+    $newAdapter = New-NetworkAdapter `
+        -VM $vmObject `
+        -NetworkName $NetworkName `
+        -StartConnected:$StartConnected
+
+    # Return the new adapter object
+    return $newAdapter
+}
+
+#  Sets a specific network adapter on a VM to a new network
+function Set-Network {
+
+    param (
+        [string]$VMName,        # Name of VM
+        [int]$AdapterNumber,    # Adapter number (1 = eth0, 2 = eth1, etc.)
+        [string]$NetworkName    # Target network / portgroup
+    )
+
+    # Retrieve VM object
+    $vm = Get-VM -Name $VMName -ErrorAction Stop
+
+    # Retrieve target network object (ensures it exists)
+    $network = Get-VirtualNetwork -Name $NetworkName -ErrorAction Stop
+
+    # Retrieve specific network adapter
+    $adapter = Get-NetworkAdapter -VM $vm |
+               Where-Object { $_.Name -eq "Network adapter $AdapterNumber" }
+
+    if (-not $adapter) {
+        throw "Network adapter $AdapterNumber not found on VM '$VMName'."
+    }
+
+    # Set adapter to new network
+    Set-NetworkAdapter `
+        -NetworkAdapter $adapter `
+        -NetworkName $NetworkName `
+        -Confirm:$false | Out-Null
+
+    # Return updated adapter information
+    return (Get-NetworkAdapter -VM $VMName |
+            Where-Object { $_.Name -eq "Network adapter $AdapterNumber" })
+}
+```
