@@ -48,14 +48,23 @@ New-VMClone `
     -VMHostName $VMHostName `
     -DatastoreName $DatastoreName `
     -NetworkName $NetworkName `
-    -CloneName $CloneName
+    -CloneName $CloneName `
+
+# Create Blue1 Network
+New-Network `
+    -SwitchName "Blue1-Switch" `
+    -PortGroupName "Blue1-Network" `
+    -VMHostName "192.168.3.208"
+
+# Test Get-IP
+Get-IP -VMName "Test-Clone-01"
 ```
 
 #### 480-utils.psm1
 
 ```sh
 
-# Utility functions for cloning VMs: Creates either a Linked or Full clone of a VM and assigns it to a specified network.
+# Creates either a Linked or Full clone of a VM and assigns it to a specified network.
 function New-VMClone {
 
     param (
@@ -64,27 +73,36 @@ function New-VMClone {
         [string]$SnapshotName,       # Snapshot to clone from
         [string]$VMHostName,         # Target ESXi host
         [string]$DatastoreName,      # Target datastore
-        [string]$NetworkName,        # Network to attach
+        [string]$NetworkName,        # Network to attach to VM
         [string]$CloneName           # Name of new VM
     )
     
-    # Retrieve required objects
+    # Retrieve required VMware objects
     # Get source VM object
     $vm = Get-VM -Name $SourceVM -ErrorAction Stop
     
-    # Get snapshot object
+    # Get snapshot object from source vm
     $snapshot = Get-Snapshot -VM $vm -Name $SnapshotName -ErrorAction Stop
     
-    # Get host and datastore
+    # Get target ESXI host
     $vmhost = Get-VMHost -Name $VMHostName -ErrorAction Stop
+
+    # Get datastore object
     $ds = Get-Datastore -Name $DatastoreName -ErrorAction Stop
     
+    #validation checks
     # Prevent duplicate VM names
     if (Get-VM -Name $CloneName -ErrorAction SilentlyContinue) {
         throw "A VM named '$CloneName' already exists."
     }
+    # Validate Clone type param
+     if ($CloneType -ne "Linked" -and $CloneType -ne "Full") {
+        throw "CloneType must be 'Linked' or 'Full'."
+    }
 
-    # Create Linked Clone
+
+    
+    # Linked Clone creation
 
     if ($CloneType -eq "Linked") {
 
@@ -97,10 +115,11 @@ function New-VMClone {
             -LinkedClone
     }
 
-    # Create Full Clone from a temporary linked clone
+    # Full Clone creation from temporary linked clone
 
     elseif ($CloneType -eq "Full") {
 
+        #temp vm name to convert the linked clone to a full clone
         $tempName = "$CloneName-temp"
 
         # Step 1: Create a temporary linked clone
@@ -112,7 +131,7 @@ function New-VMClone {
             -Datastore $ds `
             -LinkedClone
 
-        # Step 2: Clone from temp to create full clone
+        # Step 2: Create full clone from temporary VM
         $newVM = New-VM `
             -Name $CloneName `
             -VM $tempVM `
@@ -122,20 +141,89 @@ function New-VMClone {
         # Step 3: Remove temporary VM
         Remove-VM -VM $tempVM -DeletePermanently -Confirm:$false
 
-        # Step 4: Create baseline snapshot
+        # Step 4: Create/ Take baseline snapshot
         New-Snapshot -VM $newVM -Name "baseline" -Description "Initial snapshot"
     }
 
     # Assign Network
-
+    # Attach all network adapters on the new VM to the specified network
     Get-NetworkAdapter -VM $newVM |
         Set-NetworkAdapter -NetworkName $NetworkName -Confirm:$false
 
-    # Return created VM object
+    # Return created VM object for future use in functions
     return $newVM
 }
 
-# Export function for use in driver
 
-Export-ModuleMember -Function New-VMClone
+Export-ModuleMember -Function New-VMClone, New-Network, Get-IP
+
+```
+
+# 6.1 BlueX Networking
+
+Add a new function (e.g. called New-Network) that creates a Virtual Switch and Portgroup
+
+```sh
+function New-Network {
+
+    param (
+        [string]$SwitchName,
+        [string]$PortGroupName,
+        [string]$VMHostName
+    )
+
+    # Get ESXi host
+    $vmhost = Get-VMHost -Name $VMHostName -ErrorAction Stop
+
+    # prevent a duplicate switch from being created
+if (Get-VirtualSwitch -VMHost $vmhost -Name $SwitchName -ErrorAction SilentlyContinue) {
+    throw "Virtual Switch '$SwitchName' already exists."
+}
+
+    # Create Virtual Switch
+    $vSwitch = New-VirtualSwitch `
+        -VMHost $vmhost `
+        -Name $SwitchName
+
+    # Create Portgroup
+    $portGroup = New-VirtualPortGroup `
+        -VirtualSwitch $vSwitch `
+        -Name $PortGroupName
+        
+    # Returns structured data
+[PSCustomObject]@{
+    VMHost    = $VMHostName
+    Switch    = $SwitchName
+    PortGroup = $PortGroupName
+    Status    = "Created"
+}
+}
+```
+
+```sh
+function Get-IP {
+
+    param (
+        [string]$VMName
+    )
+    # get vm object
+    $vm = Get-VM -Name $VMName -ErrorAction Stop
+
+    # Get first network adapter
+    $adapter = Get-NetworkAdapter -VM $vm | Select-Object -First 1
+
+    $mac = $adapter.MacAddress
+
+    # Get first IPv4 addresses only (not ipv6)
+    
+   $ip = $vm.Guest.IPAddress |
+      Where-Object { $_ -match '\.' } |
+      Select-Object -First 1
+    # return structured output
+    [PSCustomObject]@{
+        VMName = $VMName
+        IP     = $ip
+        MAC    = $mac
+    }
+}
 ```
