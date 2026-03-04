@@ -241,7 +241,49 @@ Leave this VM powered off for now
 
 ## Deliverable 3.  Create a utility function within 480-utils.ps1 that will start a VM or VMs with by name. 
 Add functions to start and stop VMs
+
 Tips: Powercli commands are Start-VM and Stop-VM
 Make sure to call your function something different than the PowerCli command as it can cause issues
 
+```sh
+function Start-LabVM {
 
+    param (
+        [string]$VMName
+    )
+
+    # Retrieve VM object
+    $vm = Get-VM -Name $VMName -ErrorAction Stop
+
+    # Start the VM
+    Start-VM -VM $vm -Confirm:$false
+
+    # Return updated VM object
+    return (Get-VM -Name $VMName)
+}
+
+function Stop-LabVM {
+
+    param (
+        [string]$VMName
+    )
+
+    # Retrieve VM object
+    $vm = Get-VM -Name $VMName -ErrorAction Stop
+
+    # Stop the VM
+    Stop-VM -VM $vm -Confirm:$false
+
+    # Return updated VM object
+    return (Get-VM -Name $VMName)
+}
+```
+
+Add the functions to the export line `Export-ModuleMember -Function New-VMClone, New-Network, Get-IP, Start-LabVM, Stop-LabVM`
+
+In the driver ps1 add calls
+
+```sh
+Start-LabVM -VMName "blue1-fw"
+Stop-LabVM -VMName "blue1-fw"
+```
