@@ -13,6 +13,12 @@ Set VM network adapter settings
 Finally, we will get an initial setup for Ansible with Ansible Ping.
 
 
+***
+
+ChatGPT and Claude (Anthropic) assisted in the writing of these scripts by answering targeted syntax and functionality questions. All architectural decisions, logic, and design were my own. All code was reviewed, tested, and fully understood by the author.
+
+***
+
 ### Script revamp
 
 Before starting the lab I need to update/ replace cloner1. It does not make sense to continue with prompting. I need to split the script into a Module File and a Driver File
@@ -443,5 +449,6 @@ nano inventory
 3. `ansible all -m ping -i inventory --ask-pass`
 
 <img width="830" height="245" alt="image" src="https://github.com/user-attachments/assets/0d24672c-62f8-44e6-a0c6-61c151fdbe47" />
+
 
 
