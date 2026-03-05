@@ -397,10 +397,50 @@ sudo apt install ansible -y
 ansible --version
 ```
 
-2. Create your ansible directory and inventory
+In Bash terminal:
+
+```sh
+cat >> ~/.ansible.cfg << EOF
+[defaults]
+host_key_checking = false
+EOF
+```
+
+<img width="370" height="75" alt="image" src="https://github.com/user-attachments/assets/8b58c647-1618-47a7-9f2a-0ead35c7ca90" />
+
+1.5
+
+I have no IP on the VyOS because it doesn't automatically pick one up, as networking was not configured. I plan to manually connect it to DHCP, but it needs to be on eth1.
+
+<img width="652" height="154" alt="image" src="https://github.com/user-attachments/assets/f73cfc95-0aff-4889-ab90-b21ab66b3a9a" />
+
+```sh
+configure
+set interfaces ethernet eth1 address dhcp
+commit
+save
+exit
+show interfaces
+```
+<img width="1510" height="298" alt="image" src="https://github.com/user-attachments/assets/e03910ed-3897-4f79-bd93-916d719d37ef" />
+
+<img width="505" height="94" alt="image" src="https://github.com/user-attachments/assets/4c5e41f8-2f52-48f6-b649-1ea9e53bafe0" />
+
+2. Create your Ansible directory and inventory
 
 ```sh
 bashmkdir -p /home/inag/SEC-480-GIT/SEC-480/ansible
 cd /home/inag/SEC-480-GIT/SEC-480/ansible
 nano inventory
 ```
+
+<img width="266" height="65" alt="image" src="https://github.com/user-attachments/assets/8ddda422-9a8d-403b-8ee2-9dac0f238582" />
+`[vyos]
+
+10.0.17.101 ansible_user=vyos`
+
+
+3. 
+<img width="830" height="245" alt="image" src="https://github.com/user-attachments/assets/0d24672c-62f8-44e6-a0c6-61c151fdbe47" />
+
+
