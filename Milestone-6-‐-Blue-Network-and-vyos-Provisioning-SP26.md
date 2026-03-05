@@ -435,12 +435,13 @@ nano inventory
 ```
 
 <img width="266" height="65" alt="image" src="https://github.com/user-attachments/assets/8ddda422-9a8d-403b-8ee2-9dac0f238582" />
-`[vyos]
 
+`[vyos]
 10.0.17.101 ansible_user=vyos`
 
 
-3. 
+3. `ansible all -m ping -i inventory --ask-pass`
+
 <img width="830" height="245" alt="image" src="https://github.com/user-attachments/assets/0d24672c-62f8-44e6-a0c6-61c151fdbe47" />
 
 
