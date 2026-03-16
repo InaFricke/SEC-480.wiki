@@ -110,3 +110,43 @@ Reboot target machine
       become: yes
       shell: "nohup sh -c 'sleep 2 && reboot' &"
 ```
+
+### Pull from Github
+
+1. Git pull (in vscode)
+
+2. ls (in bash)
+
+<img width="504" height="53" alt="image" src="https://github.com/user-attachments/assets/44f93e83-38fe-473b-b555-2f78def559be" />
+
+### demo / test prep
+
+It was super unclear what network configuration is supposed to be assigned to blue X, making it confusing to complete the deliverable. To complete it I removed the static IP address assigned to eth1 which is connected to the 480-internal enforced it to pick up a DHCP IP address.
+
+```sh
+configure
+delete interfaces ethernet eth1 address 10.0.17.200/24
+set interfaces ethernet eth1 address dhcp
+commit
+save
+reboot
+```
+
+New IP: 10.0.17.101
+
+Update the inventory file with new IP so it can connect
+
+<img width="477" height="70" alt="image" src="https://github.com/user-attachments/assets/1fcaa347-21f7-4835-8b17-8247b59f6a52" />
+
+# Demo
+
+1. In pwsh Run `Get-IP -VMName "blue8-fw"`
+
+2. In bash run `ansible-playbook -i inventory vyos-config.yml --ask-pass`
+
+3. enter new passwd
+
+4. let it reboot
+
+5. In pwsh Run `Get-IP -VMName "blue8-fw"`
+
