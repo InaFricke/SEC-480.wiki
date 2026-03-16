@@ -147,6 +147,10 @@ Update the inventory file with new IP so it can connect
 
 # Demo
 
+0.5. `Import-Module ./480-utils.psm1`
+
+<img width="529" height="25" alt="image" src="https://github.com/user-attachments/assets/db898df3-6ded-40f3-9249-e43541a2c697" />
+
 1. In pwsh Run `Get-IP -VMName "blue8-fw"`
 
 2. In bash run `ansible-playbook -i inventory vyos-config.yml --ask-pass`
