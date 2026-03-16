@@ -1,5 +1,12 @@
 Milestone 6 - Part 2 - Vyos Provisioning with Ansible
 
+
+***
+I used Claude (Anthropic's AI assistant) to help me understand and work through the Ansible configuration steps for this milestone. I did not use anything I did not understand, and was able to catch several errors throughout the process.
+
+***
+
+
 # Prep and check
 
 1. I had to change it to a static IP on eth1
