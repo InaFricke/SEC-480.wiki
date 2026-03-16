@@ -51,7 +51,62 @@ Static IP: 10.0.17.200
 
 3. Create the `vars.yml` file. This is where you enter inputs for the variables in the  config.bootj2
 
+```sh
+wan_ip: "10.0.8.1"
+lan_ip: "10.0.17.200"
+lan: "10.0.17.0/24"
+gateway: "10.0.17.2"
+name_server: "10.0.17.4"
+hostname: "blue8-fw"
+```
 
 4. Create the `vyos-config.yml`
 
+Tells what matchine to target
 
+```sh
+- name: Configure VyOS Firewall
+  hosts: vyos
+  gather_facts: no
+
+```
+
+Password prompt
+
+```sh
+ vars_prompt:
+    - name: vyos_password
+      prompt: "Enter new VyOS password"
+      private: yes
+```
+Pull in variables
+
+```sh
+vars_files:
+    - vars.yml
+```
+Hash the password
+
+```sh
+  - name: Set password hash
+      set_fact:
+        password_hash: "{{ vyos_password | password_hash('sha512') }}"
+```
+
+Push the filled-in config.boot.j2 to the target machine
+
+```sh
+   - name: Push VyOS config
+      become: yes
+      template:
+        src: config.boot.j2
+        dest: /config/config.boot
+```
+
+Reboot target machine
+
+```sh
+ - name: Reboot VyOS
+      become: yes
+      shell: "nohup sh -c 'sleep 2 && reboot' &"
+```
