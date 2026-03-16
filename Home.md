@@ -29,6 +29,8 @@
 
 [[Milestone 6 ‐ Blue Network and vyos Provisioning SP26]]
 
-[[Videos]]
+# Week 9
+
+[[Milestone 6.2]]
 
 
