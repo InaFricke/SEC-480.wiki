@@ -148,5 +148,5 @@ Update the inventory file with new IP so it can connect
 
 4. let it reboot
 
-5. In pwsh Run `Get-IP -VMName "blue8-fw"`
+5. In pwsh Run `Get-IP -VMName "blue8-fw"` or ssh in and show IP
 
