@@ -145,6 +145,26 @@ Update the inventory file with new IP so it can connect
 
 <img width="477" height="70" alt="image" src="https://github.com/user-attachments/assets/1fcaa347-21f7-4835-8b17-8247b59f6a52" />
 
+
+### Issues:
+
+1. Power outage took down all VMs
+Had to power on 480-FW-Ina, 480-AD, and vCenter in order
+
+2. blue8-fw got a 192.168.3.x IP from wrong DHCP server
+Had to manually set static IP via VyOS console
+
+3. Inventory had typo [yovs] instead of [vyos]
+Inventory had z at end of IP making it 10.0.17.101z
+
+4. --ask pass typed with space instead of --ask-pass
+
+5. config.boot.j2 file had no dot — was config.bootj2
+
+6. Password hash not applying because of quotes around {{ password_hash }}
+
+7. Accidentally shut off vCenter instead of blue8-fw (AGAINNNN)
+
 # Demo
 
 
