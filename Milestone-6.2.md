@@ -165,6 +165,8 @@ Inventory had z at end of IP making it 10.0.17.101z
 
 7. Accidentally shut off vCenter instead of blue8-fw (AGAINNNN)
 
+so many more I stopped keeping track
+
 # Demo
 
 
