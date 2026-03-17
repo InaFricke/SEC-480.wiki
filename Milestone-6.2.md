@@ -151,6 +151,10 @@ Update the inventory file with new IP so it can connect
 
 <img width="529" height="25" alt="image" src="https://github.com/user-attachments/assets/db898df3-6ded-40f3-9249-e43541a2c697" />
 
+0.6. Reconnect to vcenter `COnnect-VIServer -Server 10.0.17.3`
+
+user: fricke-adm@ina.local
+PW: RR32
 1. In pwsh Run `Get-IP -VMName "blue8-fw"`
 
 2. In bash run `ansible-playbook -i inventory vyos-config.yml --ask-pass`
