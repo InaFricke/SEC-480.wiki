@@ -2,8 +2,38 @@
 
 ### Create a Rocky Linux Minimal Base VM 
 
-1. 
+Create a [Rocky Linux](https://rockylinux.org/download) Minimal Base VM (be sure to select minimal on the download page), you should have enough information to make this happen.
 
+Make sure it is thin-provisioned.  
+
+1. Download 
+
+2. Upload to datastore 2
+
+3. create new VM
+
+<img width="945" height="492" alt="{A6BF6AD9-F5E8-49CB-B21D-DC149FA3DB92}" src="https://github.com/user-attachments/assets/21cbd7d1-4a1d-4d30-8e77-e6528ff2f47b" />
+
+4. Put it on datastore 2
+
+5. Configure
+
+<img width="941" height="550" alt="{C9760219-BB4C-459F-9FCB-558DB77F5F12}" src="https://github.com/user-attachments/assets/f30d7fcc-c7dd-408a-9cf9-8b9156fe01ed" />
+
+<img width="687" height="295" alt="{BFA81968-AD21-4C5F-93C6-2D9F3D09AE48}" src="https://github.com/user-attachments/assets/dd6e3cf9-8ae1-493e-80b9-4b759029087b" />
+
+6. Create a normal user and a root user
+
+Username: ina
+PW: RB
+
+Username: root
+PW: RB
+
+Enable SSH
+<img width="754" height="456" alt="{FA33313A-7505-4DA5-8240-7A6669398AC6}" src="https://github.com/user-attachments/assets/7c0c7ed3-b5db-4c9b-be21-e9329f239895" />
+
+6. do installation 
 
 # 7.2 DHCP on fw-blue1 and a static (or dynamic) route on 480-fw
 
