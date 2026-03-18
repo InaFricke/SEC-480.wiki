@@ -33,4 +33,8 @@
 
 [[Milestone 6.2]]
 
+# Week 10
 
+[[Milestone 7 - Deploying and Post Provisioning of BlueX Linux Servers]]
+
+[[Ansible Decode]]
