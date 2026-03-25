@@ -41,6 +41,8 @@ Enable SSH
 
 8. `sudo yum install wget`
 
+9. `bash rhel-sealer.sh`
+
 # 7.2 DHCP on fw-blue1 and a static (or dynamic) route on 480-fw
 
 # 7.3 Post Provisioning Rocky-1-3 with Ansible
