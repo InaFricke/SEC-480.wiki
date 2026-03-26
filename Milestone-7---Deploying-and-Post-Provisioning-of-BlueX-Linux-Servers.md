@@ -49,7 +49,7 @@ Enable SSH
 
 12. Snapshot
 
-# 7.2 DHCP on fw-blue1 and a static (or dynamic) route on 480-fw
+# 7.2 DHCP on Blue8fw and a static (or dynamic) route on 480-fw
 
 1. Log in to 480-fw
 
@@ -59,6 +59,16 @@ Enable SSH
 
 <img width="666" height="316" alt="{8AA87974-A4AB-4B83-B8C0-8FEEA3716BBD}" src="https://github.com/user-attachments/assets/27a6da4a-56e5-4e84-b0ab-dbfb1dc18d43" />
 
+ISSUE X FIX
+```sh
+configure
+set interfaces ethernet eth0 address 10.0.5.2/24
+delete interfaces ethernet eth0 address 10.0.8.1/24
+commit
+save
+```
+<img width="293" height="198" alt="image" src="https://github.com/user-attachments/assets/13c207ed-5995-4121-ab53-6359ee61f83f" />
+
 4. `show protocols static route`
 ***
 
@@ -66,7 +76,19 @@ Enable SSH
 
 1. inventory + vars, playbook vyos-dhcp-config.yml 
 
+documentation is up to date
+
+2. Screenshot of DHCP config on Vyos
+
+<img width="479" height="298" alt="image" src="https://github.com/user-attachments/assets/d881a377-8c46-4e54-90a8-9e8a06a4d15b" />
 
 
+***
+
+### 3 rocky linked clones
+
+1. confirm base snapshot
+
+2. 
 
 # 7.3 Post Provisioning Rocky-1-3 with AnsiblePost Provisioning Ubuntu 1-2 with Ansible
