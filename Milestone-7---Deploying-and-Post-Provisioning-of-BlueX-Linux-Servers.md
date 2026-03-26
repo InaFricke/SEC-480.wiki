@@ -76,7 +76,9 @@ save
 
 1. inventory + vars, playbook vyos-dhcp-config.yml 
 
-documentation is up to date
+<img width="844" height="433" alt="image" src="https://github.com/user-attachments/assets/2562711f-26fd-49b3-9d4d-55584de0d6b5" />
+
+Documentation is up to date
 
 2. Screenshot of DHCP config on Vyos
 
