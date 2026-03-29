@@ -140,4 +140,14 @@ function Get-IPs {
 7. Static IPs set
 <img width="838" height="135" alt="image" src="https://github.com/user-attachments/assets/be4fb132-4661-4a4f-b3ef-a335db79c838" />
 
+8. SSH
+
+Video
+
+1. Get-IPs before (DHCP addresses)
+2. The playbook run
+3. Get-IPs after (static addresses)
+4. SSH into one VM as deployer with no password
+5. sudo -i to show passwordless root
+
 # Post Provisioning Ubuntu 1-2 with Ansible
