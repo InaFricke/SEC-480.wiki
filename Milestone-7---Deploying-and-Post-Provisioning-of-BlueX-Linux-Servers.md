@@ -142,6 +142,9 @@ function Get-IPs {
 
 8. SSH
 
+
+***
+
 Video
 
 1. Get-IPs before (DHCP addresses)
@@ -192,11 +195,28 @@ netplan.j2: the Jinja2 template that generates the static IP network config for 
 
 7. run in the ansible directory
 
+<img width="1140" height="659" alt="image" src="https://github.com/user-attachments/assets/886d6092-8ef1-4f66-b98d-a2ce363a6027" />
+
+9. Staticaly assigned 
+
+<img width="714" height="124" alt="image" src="https://github.com/user-attachments/assets/69379c12-44ee-4f04-a45c-c4f31a9f4a14" />
+
+10. sudo -i with no password needed
+
+<img width="221" height="53" alt="image" src="https://github.com/user-attachments/assets/5f193530-6b5b-475b-909b-3640a00b85d6" />
+
+
+***
+
 Video
 
 Before — run Get-IPs showing the DHCP addresses (10.0.5.83 and 10.0.5.84)
+
 Run the playbook — show the successful output
+
 After — run Get-IPs showing the static addresses (10.0.5.30 and 10.0.5.31)
+
 SSH in as deployer to one of the VMs without a password and run sudo -i
+
 Walk through all 3 files — inventory-ubuntu.yml, ubuntu-provision.yml, and netplan.j2
 
