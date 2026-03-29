@@ -151,3 +151,52 @@ Video
 5. sudo -i to show passwordless root
 
 # Post Provisioning Ubuntu 1-2 with Ansible
+
+### Cloning of Ubuntu base server
+
+1. Update driver file.
+
+$SourceVM = "ubuntu.base.server"
+
+$CloneName = "ubuntu-1"
+
+<img width="492" height="321" alt="image" src="https://github.com/user-attachments/assets/e16e5001-ac57-4c4b-912b-b81b7f843209" />
+
+2. Repeat with ubuntu-2
+
+3. Get the IP's
+<img width="641" height="125" alt="image" src="https://github.com/user-attachments/assets/4f6147a0-4b4f-408f-8d7e-cdbc4741ca37" />
+
+4. login to check IP's
+
+user:rangeuser
+PW: RR32
+
+ubuntu 1 - 10.0.5.83
+
+ubuntu 2 - 10.0.5.84
+
+<img width="525" height="176" alt="image" src="https://github.com/user-attachments/assets/ab9e04df-7885-47c1-93e5-3eab80c5870c" />
+
+<img width="569" height="169" alt="image" src="https://github.com/user-attachments/assets/0727b1dc-8d36-49d4-9eb8-36401913b5f0" />
+
+5. Create, 
+
+inventory-ubuntu.yml: defines the two Ubuntu hosts, their DHCP IPs, usernames, and static IPs as variables
+
+ubuntu-provision.yml: the playbook with all the tasks
+
+netplan.j2: the Jinja2 template that generates the static IP network config for each Ubuntu VM
+
+6. Pull from GitHub
+
+7. run in the ansible directory
+
+Video
+
+Before — run Get-IPs showing the DHCP addresses (10.0.5.83 and 10.0.5.84)
+Run the playbook — show the successful output
+After — run Get-IPs showing the static addresses (10.0.5.30 and 10.0.5.31)
+SSH in as deployer to one of the VMs without a password and run sudo -i
+Walk through all 3 files — inventory-ubuntu.yml, ubuntu-provision.yml, and netplan.j2
+
