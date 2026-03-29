@@ -89,8 +89,33 @@ Documentation is up to date
 
 ### 3 rocky linked clones
 
-1. confirm base snapshot
+1. Confirm base snapshot
 
-2. 
+2. log in to vcenter
+<img width="839" height="112" alt="image" src="https://github.com/user-attachments/assets/ca13ed99-bfc1-4682-a526-6ba7056f20cf" />
+
+3. Added Get-IPs function to the utils file
+
+```sh
+function Get-IPs {
+    param (
+        [string[]]$VMNames
+    )
+    foreach ($name in $VMNames) {
+        Get-IP -VMName $name
+    }
+}
+```
+4. update the driver file, comment out unnecessary parts ( vcenter connection, adapters, networks)
+
+<img width="294" height="335" alt="image" src="https://github.com/user-attachments/assets/405fd10e-5ec0-4d2f-ada0-76c107ce08c6" />
+
+5. Import the module `Import-Module ./480-utils.psm1 -Force`
+
+6. run it .\480.driver.ps1
+
+7. 
+<img width="360" height="35" alt="image" src="https://github.com/user-attachments/assets/77f2f33b-432b-4560-b814-d6e7d7f0767a" />
+
 
 # 7.3 Post Provisioning Rocky-1-3 with AnsiblePost Provisioning Ubuntu 1-2 with Ansible
