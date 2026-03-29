@@ -126,4 +126,11 @@ function Get-IPs {
 
 3. create playbook named rocky-provision.yml
 
+4. Create `inventory-ricky.yml` using IPs from get-IP function
+
+<img width="375" height="96" alt="image" src="https://github.com/user-attachments/assets/58afc1a7-405c-4377-ba9c-db5a04bab33a" />
+<img width="462" height="433" alt="image" src="https://github.com/user-attachments/assets/1854161b-1e4c-4b8e-ac26-7b00df34be11" />
+
+5. 
+
 # Post Provisioning Ubuntu 1-2 with Ansible
