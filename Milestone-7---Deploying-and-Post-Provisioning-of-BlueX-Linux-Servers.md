@@ -118,4 +118,12 @@ function Get-IPs {
 <img width="360" height="35" alt="image" src="https://github.com/user-attachments/assets/77f2f33b-432b-4560-b814-d6e7d7f0767a" />
 
 
-# 7.3 Post Provisioning Rocky-1-3 with AnsiblePost Provisioning Ubuntu 1-2 with Ansible
+# 7.3 Post Provisioning Rocky-1-3 with Ansible
+
+1. check if you have a key `ls ~/.ssh/`
+
+2. make key `ssh-keygen -t rsa -b 4096`
+
+3. create playbook named rocky-provision.yml
+
+# Post Provisioning Ubuntu 1-2 with Ansible
