@@ -126,11 +126,18 @@ function Get-IPs {
 
 3. create playbook named rocky-provision.yml
 
-4. Create `inventory-ricky.yml` using IPs from get-IP function
+4. Create `inventory-ricky.yml` using IPs from get-IP function, double check those are the same as ens34 because the nmcli used interface not variable.
 
 <img width="375" height="96" alt="image" src="https://github.com/user-attachments/assets/58afc1a7-405c-4377-ba9c-db5a04bab33a" />
 <img width="462" height="433" alt="image" src="https://github.com/user-attachments/assets/1854161b-1e4c-4b8e-ac26-7b00df34be11" />
 
-5. 
+5. Run it
+<img width="856" height="405" alt="image" src="https://github.com/user-attachments/assets/a5593ab7-eb5b-457b-b7c3-6bc422b49018" />
+<img width="713" height="412" alt="image" src="https://github.com/user-attachments/assets/4a0c71f5-5c74-4bc1-99ff-3551b2cbe291" />
+
+6. Ended it early because it could not reconnect and confirm reboot after IPs changed (confirmed they rebooted on the console)
+
+7. Static IPs set
+<img width="838" height="135" alt="image" src="https://github.com/user-attachments/assets/be4fb132-4661-4a4f-b3ef-a335db79c838" />
 
 # Post Provisioning Ubuntu 1-2 with Ansible
