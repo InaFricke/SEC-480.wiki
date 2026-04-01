@@ -4,7 +4,7 @@ https://192.168.3.208/ui/#/host/vms/2
 
 | Account | User | Password |
 | :---         |     :---:      |          ---: |
-| ESXi Host Client   | root    | RoxiRules32   |
+| ESXi Host Client   | root    | RoxiBoxi32   |
 | vyos     | vyso       | RoxiBoxi      |
 | Xubuntu | ina, inag  | RoxiRules480, RoxiBoxi  |
 | AD | deployer  |  RoxiRules32 |
