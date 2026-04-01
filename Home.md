@@ -37,4 +37,6 @@
 
 [[Milestone 7 - Deploying and Post Provisioning of BlueX Linux Servers]]
 
-[[Ansible Decode]]
+# Week 11
+
+[[480 Milestone 8 - Putting the Sec in DevSecOps]]
