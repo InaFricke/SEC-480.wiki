@@ -34,5 +34,12 @@ I will use a previously deployed server. Ubuntu-1 to do this lab (with the permi
 
 ***
 
+1. Update the inventory file
 
+<img width="323" height="149" alt="image" src="https://github.com/user-attachments/assets/38778404-0753-4442-8f5b-b89d61667fb4" />
+
+
+2. Create wazuh-install.yaml
+
+<img width="576" height="583" alt="image" src="https://github.com/user-attachments/assets/0887e9d2-2dcf-48be-bc1b-7c824d994fe8" />
 
