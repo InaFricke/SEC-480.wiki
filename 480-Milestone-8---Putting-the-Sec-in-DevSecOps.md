@@ -126,3 +126,6 @@ snapshot
 <img width="1259" height="937" alt="{00187844-8F13-4A35-84C2-DFEFA7CECC82}" src="https://github.com/user-attachments/assets/1691ae7a-eb26-4901-80ff-c52cbadd337d" />
 
 2. Agent was not connecting so I had to revert the snapshot and update my script to the correct version number
+
+3. Agent can now be seen on Wazuh!
+<img width="836" height="779" alt="image" src="https://github.com/user-attachments/assets/941b0bdc-279c-4248-a8cc-ba6a4f002a05" />
