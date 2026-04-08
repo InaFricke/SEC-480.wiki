@@ -69,3 +69,7 @@ sudo resize2fs /dev/ubuntu-vg/ubuntu-lv
 
 <img width="424" height="119" alt="image" src="https://github.com/user-attachments/assets/743d76b5-0225-4286-b5ee-e8ee444b58fb" />
 
+9. Run `ansible-playbook -i inventory-wazuh.yml wazuh-install.yml`
+
+<img width="1265" height="407" alt="{08839ECC-BE34-43A4-83A3-4D4F6AF7436C}" src="https://github.com/user-attachments/assets/20ac2509-7287-454e-ad6c-eb42e71c6bfa" />
+
