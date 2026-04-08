@@ -34,10 +34,13 @@ I will use a previously deployed server. Ubuntu-1 to do this lab (with the permi
 
 ***
 
-1. Update the inventory file
+1. Create the inventory file
 
+<img width="358" height="274" alt="{E19210BF-AA30-4213-8FFD-E47A6396F91C}" src="https://github.com/user-attachments/assets/c69cba3e-e5cb-4bba-9974-43563f60ef51" />
 
 2. Create wazuh-install.yaml
+
+<img width="586" height="534" alt="{058BF455-5683-45F3-9265-F248AC64D854}" src="https://github.com/user-attachments/assets/80003212-e769-4f4b-a41a-d431fd83a229" />
 
 3. Test ping
 
@@ -71,5 +74,50 @@ sudo resize2fs /dev/ubuntu-vg/ubuntu-lv
 
 9. Run `ansible-playbook -i inventory-wazuh.yml wazuh-install.yml`
 
-<img width="1265" height="407" alt="{08839ECC-BE34-43A4-83A3-4D4F6AF7436C}" src="https://github.com/user-attachments/assets/20ac2509-7287-454e-ad6c-eb42e71c6bfa" />
+<img width="1271" height="383" alt="{2E247B8C-1B91-4064-8C88-A4E514D25554}" src="https://github.com/user-attachments/assets/68c91034-e779-4d61-8fe6-c19dafef1e89" />
+
+10. 
+<img width="1084" height="597" alt="{0E1D0945-0ACF-4E71-AB9D-316D9CB73726}" src="https://github.com/user-attachments/assets/8e587c7c-30d7-40a6-a28e-794f73fbb927" />
+
+
+***
+
+# Get credentials
+
+1. On the wazuhh server `sudo tar -xvf /tmp/wazuh-install-files.tar && cat wazuh-install-files/wazuh-passwords.txt`
+
+<img width="887" height="631" alt="{343888E0-5EF0-4FBD-A3EC-7EEEF23177DD}" src="https://github.com/user-attachments/assets/b179aff2-6e13-4ac9-8f1e-561db6c9d465" />
+
+Username: admin
+
+Password: m*NCaeiXqa9agrT82zPw2vxLS7.gwEuF
+
+***
+
+# Agent Install 
+
+1. Check Rocky-3 IP
+
+<img width="794" height="403" alt="{34E5FBF1-7A04-440F-991B-7B78E6DDDD9E}" src="https://github.com/user-attachments/assets/da876c4c-c9f2-4abe-a381-2ee2ee34bcb1" />
+
+2. Update inventory-wazuh.yml
+
+<img width="400" height="359" alt="{12A875C6-38FD-49FE-9C6B-65416EA0FD65}" src="https://github.com/user-attachments/assets/c3391c15-62ad-4a06-b455-5006a0d0f01e" />
+
+3. create wazuh-agent.yml 
+
+<img width="463" height="776" alt="{D5C4210F-12DD-4DFD-8DCB-4F7D1FCAED34}" src="https://github.com/user-attachments/assets/2e7b7f29-6c7e-4559-a542-490d1dc05bd7" />
+
+4. Error
+<img width="1257" height="528" alt="{76A24D33-F160-4962-89A7-234AFC89FDEB}" src="https://github.com/user-attachments/assets/5f0af665-52b3-4fa9-81c5-7298616e656c" />
+
+FIX: Set DNS on Rocky-3 to 10.0.17.4
+
+snapshot
+
+<img width="1266" height="445" alt="{E0E29BAD-9416-47A6-87F0-FE8B904F19C0}" src="https://github.com/user-attachments/assets/cd5b8c28-4508-44ea-a944-980e18d6134d" />
+
+<img width="911" height="495" alt="{AA411E7A-54EC-4FD8-827B-217B880CE15D}" src="https://github.com/user-attachments/assets/05ff0497-d4f9-4a70-a7ec-0845313bc9b2" />
+
+# Logging Proof
 
