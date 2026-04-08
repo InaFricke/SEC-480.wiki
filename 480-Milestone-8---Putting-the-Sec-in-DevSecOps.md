@@ -36,10 +36,36 @@ I will use a previously deployed server. Ubuntu-1 to do this lab (with the permi
 
 1. Update the inventory file
 
-<img width="323" height="149" alt="image" src="https://github.com/user-attachments/assets/38778404-0753-4442-8f5b-b89d61667fb4" />
-
 
 2. Create wazuh-install.yaml
 
-<img width="576" height="583" alt="image" src="https://github.com/user-attachments/assets/0887e9d2-2dcf-48be-bc1b-7c824d994fe8" />
+3. Test ping
+
+<img width="836" height="216" alt="image" src="https://github.com/user-attachments/assets/999b6f97-2004-4d74-8f3d-2ec2c4fc7414" />
+
+4. Check if I need to add --ask-become-pass
+
+<img width="846" height="148" alt="image" src="https://github.com/user-attachments/assets/7c319355-dd7a-4379-87b3-68a6d439ddbb" />
+
+5. troubleshooting playbook errors, checking the log
+
+<img width="428" height="65" alt="image" src="https://github.com/user-attachments/assets/6081841a-be02-42d1-a7a7-697e5d6c6dbe" />
+
+6. problem full disk 
+
+<img width="383" height="125" alt="image" src="https://github.com/user-attachments/assets/191a067d-1aa8-4cb6-a725-e95d8a734628" />
+
+7. Added a new hard disk because it would not let me increase the original to 40
+
+<img width="515" height="153" alt="image" src="https://github.com/user-attachments/assets/e6ac5068-3a60-4290-a907-fc61914c81e8" />
+
+```sh
+sudo pvcreate /dev/sdb
+sudo vgextend ubuntu-vg /dev/sdb
+sudo lvextend -l +100%FREE /dev/ubuntu-vg/ubuntu-lv
+sudo resize2fs /dev/ubuntu-vg/ubuntu-lv
+```
+8. 
+
+<img width="424" height="119" alt="image" src="https://github.com/user-attachments/assets/743d76b5-0225-4286-b5ee-e8ee444b58fb" />
 
