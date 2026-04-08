@@ -129,3 +129,8 @@ snapshot
 
 3. Agent can now be seen on Wazuh!
 <img width="836" height="779" alt="image" src="https://github.com/user-attachments/assets/941b0bdc-279c-4248-a8cc-ba6a4f002a05" />
+
+4. Events are showing up
+
+<img width="1705" height="725" alt="image" src="https://github.com/user-attachments/assets/74ea057c-afd8-4c4a-9364-027dd060befa" />
+
