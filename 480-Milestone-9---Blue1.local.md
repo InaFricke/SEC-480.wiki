@@ -86,3 +86,8 @@ Set-WindowsIP `
     -Interface "Ethernet0"
 ```
 
+4. Run it
+
+check on dc8
+
+<img width="730" height="454" alt="image" src="https://github.com/user-attachments/assets/946bf99c-e0b4-48f9-8673-2892a056451d" />
