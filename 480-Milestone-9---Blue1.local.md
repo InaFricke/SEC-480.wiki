@@ -1,5 +1,7 @@
 # 9.1 Server Linked Clone & Static IP
 
+## Created linked clone
+
 1. Use 480-utils to create a linked clone of your server 2019 base, drop it on the BLUE-LAN and call it dc-blue1 
 
 I am calling it dc-blue8
@@ -15,4 +17,72 @@ Include the start lab function
 
 
 <img width="864" height="674" alt="{EF1C6ECB-B789-4CFD-975B-A2E20361276A}" src="https://github.com/user-attachments/assets/b7929538-3d17-4fe3-b4a0-c9ccc832eb70" />
+
+***
+
+# Static IP
+
+Create a new function in 480-utils that can set a static ip of for windows systems using the Invoke-VMScript powercli function.  
+This function, in addition to guest credentials, can call an operating system command like netsh 
+Set the blue1-dc's static ip to 10.0.5.5, set the netmask, gateway, and name server appropriately.
+
+Attempt 1
+
+1. Change Administrator Password RR32!, deployer RR32
+
+check ipconfig /all to confirm Ethernet0 
+
+<img width="686" height="487" alt="image" src="https://github.com/user-attachments/assets/88fadd57-96c2-4d6a-a376-200a6934691a" />
+
+2. add to utils
+
+Update the export line and add `Set-WindowsIP`
+
+```sh
+# Sets a static IP configuration on a Windows VM using Invoke-VMScript and netsh
+function Set-WindowsIP {
+
+    param (
+        [string]$VMName,          # Name of the VM
+        [string]$IPAddress,       # Static IP address
+        [string]$SubnetMask,      # Subnet mask
+        [string]$Gateway,         # Default gateway
+        [string]$DNS,             # DNS server
+        [string]$GuestUser,       # Guest OS username
+        [string]$GuestPassword,   # Guest OS password
+        [string]$Interface        # Network interface name
+    )
+
+    # Build netsh commands to set static IP and DNS
+    $script = @"
+netsh interface ip set address name="$Interface" static $IPAddress $SubnetMask $Gateway
+netsh interface ip set dns servers name="$Interface" static $DNS
+"@
+
+    # Execute script inside the guest OS
+    Invoke-VMScript `
+        -VM $VMName `
+        -ScriptText $script `
+        -GuestUser $GuestUser `
+        -GuestPassword $GuestPassword `
+        -ScriptType Bat
+}
+```
+
+3. add to driver
+
+```sh
+$securePass = Read-Host "Enter guest password" -AsSecureString
+$cred = New-Object System.Net.NetworkCredential("deployer", $securePass)
+
+Set-WindowsIP `
+    -VMName $CloneName `
+    -IPAddress "10.0.5.5" `
+    -SubnetMask "255.255.255.0" `
+    -Gateway "10.0.5.2" `
+    -DNS "10.0.5.5" `
+    -GuestUser $cred.UserName `
+    -GuestPassword $cred.Password `
+    -Interface "Ethernet0"
+```
 
