@@ -88,6 +88,9 @@ Set-WindowsIP `
 
 4. Run it
 
+<img width="395" height="113" alt="image" src="https://github.com/user-attachments/assets/6b63aba2-a74d-4465-9e6a-cc8d85fa0c04" />
+
+
 check on dc8
 
 <img width="730" height="454" alt="image" src="https://github.com/user-attachments/assets/946bf99c-e0b4-48f9-8673-2892a056451d" />
