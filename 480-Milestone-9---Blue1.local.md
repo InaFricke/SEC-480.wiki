@@ -94,3 +94,23 @@ Set-WindowsIP `
 check on dc8
 
 <img width="730" height="454" alt="image" src="https://github.com/user-attachments/assets/946bf99c-e0b4-48f9-8673-2892a056451d" />
+
+
+
+# ISSUE DNS not set correctly getting random IPv6 fallback addresses
+
+
+FIX change this line:
+
+`netsh interface ip set dns servers name="$Interface" static $DNS`
+
+to THIS:
+
+`netsh interface ip set dns name="$Interface" static $DNS`
+
+Run again and check the new DNS:
+
+<img width="575" height="389" alt="image" src="https://github.com/user-attachments/assets/5899e0aa-4bf9-4df2-be0c-73bc0c9798ae" />
+
+
+
