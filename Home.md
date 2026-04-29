@@ -44,3 +44,7 @@
 # Week 13
 
 [[480 Milestone 9 - Blue1.local]]
+
+# Week 16
+
+[[Supermicro Decommission]]
